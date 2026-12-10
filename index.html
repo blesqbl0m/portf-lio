@@ -210,4 +210,731 @@
     /* GRIDS EDITORIAL */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    /* CARDS DE CONTEÚDO */
+    .editorial-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .editorial-card:hover {
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 3px 8px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .card-headline {
+      font-family: var(--font-impact);
+      font-size: 1.5rem;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card-role {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--light-border);
+      border-bottom: 1px solid var(--light-border);
+      padding: 6px 0;
+      margin-bottom: 14px;
+    }
+
+    .card-excerpt {
+      font-size: 1rem;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    /* VÍDEO RESPONSIVO 16:9 */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #000;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* IMAGENS CLICÁVEIS (P&B COM REVELAÇÃO NO HOVER) */
+    .press-image-link {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      background: #111;
+    }
+
+    .press-image-link img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(115%);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .press-image-link:hover img {
+      transform: scale(1.03);
+      filter: grayscale(20%) contrast(105%);
+    }
+
+    .image-placeholder-box {
+      width: 100%;
+      height: 240px;
+      background: repeating-linear-gradient(
+        45deg,
+        #f2f2f0,
+        #f2f2f0 10px,
+        #e6e6e2 10px,
+        #e6e6e2 20px
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .btn-read {
+      display: inline-block;
+      font-family: var(--font-impact);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 8px 14px;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .btn-read:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* EMBED SUBSTACK & PESQUISA */
+    .embed-box {
+      border: 1px solid var(--light-border);
+      padding: 12px;
+      background: var(--paper);
+      margin-bottom: 12px;
+    }
+
+    .research-frame {
+      width: 100%;
+      height: 560px;
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+
+    /* DESTAQUE CAPA PÁGINA INICIAL */
+    .hero-feature {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-feature {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-headline {
+      font-family: var(--font-impact);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      color: #1a1a1a;
+      margin-bottom: 18px;
+    }
+
+    /* QUEM EU SOU (BIOGRAFIA E FOTO) */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .bio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bio-photo-frame {
+      border: 2px solid var(--border);
+      padding: 10px;
+      background: var(--paper);
+    }
+
+    .bio-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #141414;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .bio-photo-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(110%);
+      display: block;
+    }
+
+    .bio-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .bio-text h2 {
+      font-family: var(--font-impact);
+      font-size: 2.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+    }
+
+    .bio-text p {
+      font-size: 1.12rem;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    /* RODAPÉ */
+    .footer {
+      border-top: 3px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE NAVEGAÇÃO -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <!-- ABAS À ESQUERDA -->
+      <nav aria-label="Navegação Principal">
+        <ul class="nav-tabs">
+          <li><button class="nav-btn active" onclick="openTab('inicio', this)">PÁGINA INICIAL</button></li>
+          <li><button class="nav-btn" onclick="openTab('textos', this)">TEXTOS</button></li>
+          <li><button class="nav-btn" onclick="openTab('audio', this)">ÁUDIO</button></li>
+          <li><button class="nav-btn" onclick="openTab('videos', this)">VÍDEOS</button></li>
+          <li><button class="nav-btn" onclick="openTab('design', this)">DESIGN</button></li>
+          <li><button class="nav-btn" onclick="openTab('sobre', this)">QUEM EU SOU</button></li>
+        </ul>
+      </nav>
+
+      <!-- REDES DE CONTATO À DIREITA -->
+      <div class="social-links">
+        <a class="social-link" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="social-link" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener noreferrer" title="Currículo Lattes">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          <span>Lattes</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CABEÇALHO EDITORIAL -->
+  <div class="masthead">
+    <div class="masthead-meta">
+      <span>CADERNO DE PORTFÓLIO</span>
+      <span>JORNALISMO • AUDIOVISUAL • DESIGN EDITORIAL • PESQUISA</span>
+      <span>CAMPINAS / SP</span>
+    </div>
+    <h1 class="masthead-title">ALINE ASSIS</h1>
+    <p class="masthead-sub">Reportagem, Narrativas Multimídia & Comunicação Estratégica</p>
+  </div>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="container">
+
+    <!-- ==================== 1. PÁGINA INICIAL ==================== -->
+    <section id="inicio" class="tab-section active">
+      <div class="section-header">
+        <h2 class="section-title">EDIÇÃO PRINCIPAL</h2>
+        <span class="section-kicker">Destaques selecionados de todas as editorias</span>
+      </div>
+
+      <!-- MANCHETE DE CAPA -->
+      <article class="hero-feature">
+        <div>
+          <span class="tag">Grande Reportagem & Diagramação • 2026</span>
+          <h3 class="hero-headline">Medo da retaliação trava denúncias de assédio sexual no trabalho</h3>
+          <p class="hero-lead">
+            Especialistas e vítimas analisam como a cultura de culpabilização, a falta de punição interna e a precariedade dos serviços públicos desencorajam registros formais. Reportagem, edição e projeto gráfico editorial.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn-read" onclick="openTabByName('design')">Ver Diagramação & Projeto</button>
+            <button class="btn-read" onclick="openTabByName('textos')">Explorar Todas as Reportagens</button>
+          </div>
+        </div>
+        <div class="editorial-card" style="background: var(--paper);">
+          <div>
+            <span class="tag">Destaque Documental</span>
+            <h4 class="card-headline">Entre Milagres e Memórias</h4>
+            <p class="card-role">Roteiro • Imagens • Produção • Entrevistas</p>
+          </div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/79uCv6CqmcA?si=OrX9CfoQlGQ8YNqA" title="Documentário Entre Milagres e Memórias" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+      </article>
+
+      <!-- GRADE DE DESTAQUES RÁPIDOS -->
+      <div class="grid-3">
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Reportagem • Tramas e Trincas</span>
+            <h4 class="card-headline">Trem Intercidades na Estação Cultura: preservação ou apagamento?</h4>
+            <p class="card-excerpt">Coletivos e conselhos patrimoniais discutem o futuro de um dos bens tombados mais simbólicos de Campinas.</p>
+          </div>
+          <a class="btn-read" href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem" target="_blank" rel="noopener">Ler Matéria</a>
+        </article>
+
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Radiojornalismo • Áudio</span>
+            <h4 class="card-headline">Giro RMC</h4>
+            <p class="card-role">Reportagem • Produção • Pós-Produção</p>
+            <p class="card-excerpt">Cobertura sonora sobre os principais acontecimentos e pautas da Região Metropolitana de Campinas.</p>
+          </div>
+          <button class="btn-read" onclick="openTabByName('audio')">Ouvir na Aba Áudio</button>
+        </article>
+
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Pesquisa & Tecnologia</span>
+            <h4 class="card-headline">Pesquisa sobre Chatbot Nanã</h4>
+            <p class="card-excerpt">Estudo e aplicação interativa sobre comunicação, inteligência artificial e interfaces conversacionais.</p>
+          </div>
+          <button class="btn-read" onclick="openTabByName('textos')">Acessar Pesquisa</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TEXTOS ==================== -->
+    <section id="textos" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">TEXTOS, REPORTAGENS & PESQUISA</h2>
+        <span class="section-kicker">Jornalismo investigativo, opinião, ensaios e cobertura cultural</span>
+      </div>
+
+      <!-- MATÉRIAS COM CAPA CLICÁVEL (PORTAIS) -->
+      <div class="grid-3" style="margin-bottom: 36px;">
+        <!-- Digitais 1 -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Cobertura Cultural • Digitais</span>
+            <a class="press-image-link" href="https://digitais.net.br/2025/09/exposicao-mostra-a-imprensa-contra-a-ditadura-militar/" target="_blank" rel="noopener">
+              <img src="Museu-CAPA.jpg" alt="Exposição mostra a imprensa contra a ditadura militar" />
+            </a>
+            <h3 class="card-headline">Exposição mostra a imprensa contra a ditadura militar</h3>
+            <p class="card-excerpt">Clique na imagem ou no botão abaixo para ler a reportagem completa publicada no portal Digitais.</p>
+          </div>
+          <a class="btn-read" href="https://digitais.net.br/2025/09/exposicao-mostra-a-imprensa-contra-a-ditadura-militar/" target="_blank" rel="noopener">Ler no Digitais ↗</a>
+        </article>
+
+        <!-- Digitais 2 -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Artes & Memória • Digitais</span>
+            <a class="press-image-link" href="https://digitais.net.br/2025/10/exposicao-celebra-60-anos-do-macc-e-unicamp/" target="_blank" rel="noopener">
+              <img src="Exposicao-MACC-CAPA.jpg" alt="Exposição celebra 60 anos do MACC e Unicamp" />
+            </a>
+            <h3 class="card-headline">Exposição celebra 60 anos do MACC e Unicamp</h3>
+            <p class="card-excerpt">Cobertura sobre a mostra comemorativa que revisita seis décadas de acervo e história artística.</p>
+          </div>
+          <a class="btn-read" href="https://digitais.net.br/2025/10/exposicao-celebra-60-anos-do-macc-e-unicamp/" target="_blank" rel="noopener">Ler no Digitais ↗</a>
+        </article>
+
+        <!-- Emdec -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Assessoria & Mobilidade • EMDEC</span>
+            <a class="press-image-link" href="https://www.emdec.com.br/emdec-integra-evento-sobre-seguranca-viaria-em-foz-do-iguacu/" target="_blank" rel="noopener">
+              <!-- Substitua a div abaixo por <img src="SUA_FOTO.jpg" alt="..."> quando tiver a imagem -->
+              <div class="image-placeholder-box">
+                <strong>[IMAGEM DA MATÉRIA EMDEC]</strong>
+                <span>Clique para acessar a publicação oficial</span>
+              </div>
+            </a>
+            <h3 class="card-headline">Emdec integra evento sobre segurança viária em Foz do Iguaçu</h3>
+            <p class="card-excerpt">Matéria institucional sobre a participação técnica em fórum nacional de segurança no trânsito.</p>
+          </div>
+          <a class="btn-read" href="https://www.emdec.com.br/emdec-integra-evento-sobre-seguranca-viaria-em-foz-do-iguacu/" target="_blank" rel="noopener">Ler na Emdec ↗</a>
+        </article>
+      </div>
+
+      <!-- TEXTOS SUBSTACK (TRAMAS E TRINCAS) -->
+      <div class="section-header">
+        <h3 class="section-title" style="font-size: 1.6rem;">COLUNA & REPORTAGENS ESPECIAIS — TRAMAS E TRINCAS</h3>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 40px;">
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Reportagem</span>
+            <h4 class="card-headline">Trem Intercidades na Estação Cultura: preservação ou apagamento?</h4>
+            <div class="embed-box">
+              <div class="substack-post-embed">
+                <p lang="pt">Trem Intercidades na Estação Cultura: preservação ou apagamento? por Blesq</p>
+                <p>Com o avanço do projeto, coletivos e conselhos patrimoniais discutem o futuro de um dos bens tombados mais simbólicos de Campinas</p>
+                <a data-post-link href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem">Ler no Substack</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Reportagem</span>
+            <h4 class="card-headline">O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil?</h4>
+            <div class="embed-box">
+              <div class="substack-post-embed">
+                <p lang="pt">O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil? por Blesq</p>
+                <p>O abismo de raça e classe ainda dita quem acessa e quem continua na mira da repressão</p>
+                <a data-post-link href="https://tramasetrincas.substack.com/p/o-chao-de-terra-e-o-teto-de-vidro">Ler no Substack</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Texto de Opinião</span>
+            <h4 class="card-headline">O preço humano do progresso em Jaguariúna</h4>
+            <div class="embed-box">
+              <div class="substack-post-embed">
+                <p lang="pt">O preço humano do progresso em Jaguariúna por Blesq</p>
+                <p>Enquanto os condomínios e complexos residenciais crescem, o trabalhador segue invisível, exausto e mal remunerado</p>
+                <a data-post-link href="https://tramasetrincas.substack.com/p/o-preco-humano-do-progresso-em-jaguariuna">Ler no Substack</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Ensaio</span>
+            <h4 class="card-headline">Entre Estados: Memória e Pó de Aço</h4>
+            <div class="embed-box">
+              <div class="substack-post-embed">
+                <p lang="pt">Entre Estados: Memória e Pó de Aço por Blesq</p>
+                <p>Notas sobre estar em Volta Redonda</p>
+                <a data-post-link href="https://tramasetrincas.substack.com/p/entre-estados-memoria-e-po-de-aco">Ler no Substack</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- PESQUISA SOBRE CHATBOT NANÃ INCORPORADA -->
+      <div class="section-header">
+        <h3 class="section-title" style="font-size: 1.6rem;">PESQUISA ACADÊMICA & DIGITAL — CHATBOT NANÃ</h3>
+        <a class="btn-read" href="https://blesqbl0m.github.io/chatbot-nana/" target="_blank" rel="noopener">Abrir em Tela Cheia ↗</a>
+      </div>
+      <iframe class="research-frame" src="https://blesqbl0m.github.io/chatbot-nana/" title="Pesquisa sobre Chatbot Nanã" loading="lazy"></iframe>
+    </section>
+
+    <!-- ==================== 3. ÁUDIO ==================== -->
+    <section id="audio" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">ÁUDIO & RADIOJORNALISMO</h2>
+        <span class="section-kicker">Produção sonora, reportagem e edição</span>
+      </div>
+
+      <article class="editorial-card">
+        <span class="tag">Radiojornalismo</span>
+        <h3 class="card-headline">GIRO RMC</h3>
+        <p class="card-role">Reportagem • Produção • Pós-Produção</p>
+        <p class="card-excerpt">Edição especial com apuração local, entrevistas e montagem sonora sobre os temas centrais da Região Metropolitana de Campinas.</p>
+        
+        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2454064812%3Fsecret_token%3Ds-1JzjbJppG0d&color=%230a0a0a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+        <div style="font-size: 11px; color: #555; font-family: var(--font-mono); margin-top: 6px;">
+          <a href="https://soundcloud.com/aline-assis-887416389" title="Aline Assis" target="_blank" style="color: #0a0a0a; text-decoration: none;">Aline Assis</a> · 
+          <a href="https://soundcloud.com/aline-assis-887416389/giro-rmc/s-1JzjbJppG0d" title="Giro RMC" target="_blank" style="color: #0a0a0a; text-decoration: none;">Giro RMC</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 4. VÍDEOS ==================== -->
+    <section id="videos" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">AUDIOVISUAL & DOCUMENTÁRIOS</h2>
+        <span class="section-kicker">Roteiro, apresentação, captação, entrevistas e edição</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Vídeo 1 -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Programa Cultural</span>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/PBdln3JEp70?si=fnFUy_pYoYzqeNmY" title="Varal Cultural" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">Varal Cultural</h3>
+            <p class="card-role">Apresentação e Pós-Produção</p>
+          </div>
+        </article>
+
+        <!-- Vídeo 2 -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Documentário</span>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/79uCv6CqmcA?si=OrX9CfoQlGQ8YNqA" title="Documentário Entre Milagres e Memórias" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">Documentário Entre Milagres e Memórias</h3>
+            <p class="card-role">Roteiro, Imagens, Produção e Entrevistas</p>
+          </div>
+        </article>
+
+        <!-- Vídeo 3 -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Documentário / Curta</span>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/xRLZCbBVy-E?si=m0OrUZY6JlHS44Mb" title="MARI YA DI'TÁ - Minha Terra" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">MARI YA DI'TÁ - Minha Terra</h3>
+            <p class="card-role">Roteiro, Entrevistas e Edição</p>
+          </div>
+        </article>
+
+        <!-- Vídeo 4 -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Literatura & Cultura</span>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/5_po_ugnV8Q?si=nRpEGy-b3LPsLpti" title="Dica de leitura - Depois do Baile Verde" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">Dica de leitura - Depois do Baile Verde</h3>
+            <p class="card-role">Roteiro, Entrevista, Imagem e Produção</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DESIGN ==================== -->
+    <section id="design" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">DESIGN EDITORIAL & COMUNICAÇÃO VISUAL</h2>
+        <span class="section-kicker">Diagramação jornalística, cartilhas, folders e campanhas internas</span>
+      </div>
+
+      <!-- PROJETOS DO PDF E GOOGLE DRIVE -->
+      <div class="grid-2" style="margin-bottom: 36px;">
+        <!-- Grande Reportagem PDF (Anexo) -->
+        <article class="editorial-card" style="background: var(--paper);">
+          <div>
+            <span class="tag">Diagramação Jornalística • Grande Reportagem (2026)</span>
+            <h3 class="card-headline">Medo da retaliação trava denúncias de assédio sexual no trabalho</h3>
+            <p class="card-role">Diagramação, Reportagem e Edição: Aline Assis, Júlia Morgado e Nicole Heinrich</p>
+            <p class="card-excerpt">
+              Projeto gráfico completo de 7 páginas em estilo editorial/revista com infografia, boxes jurídicos (Art. 216-A), recursos multimídia via QR Code e destaques tipográficos de alto impacto.
+            </p>
+          </div>
+          <!-- Se hospedar o PDF no Google Drive ou site, coloque o link no href abaixo -->
+          <a class="btn-read" href="#coloque-aqui-o-link-do-pdf" target="_blank" rel="noopener">Visualizar Edição Diagramada (PDF)</a>
+        </article>
+
+        <!-- Google Drive Campanhas -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Comunicação Interna • Acervo Visual</span>
+            <h3 class="card-headline">Campanhas de Comunicação Interna</h3>
+            <p class="card-role">Direção de Arte, Peças Digitais & Endomarketing</p>
+            <p class="card-excerpt">
+              Acervo completo de peças gráficas, comunicados visuais e campanhas institucionais organizadas no Google Drive.
+            </p>
+          </div>
+          <a class="btn-read" href="https://drive.google.com/drive/folders/12bXmhHO7RihLbFvTjVQSJmGF6IME0OQU?usp=sharing" target="_blank" rel="noopener">Abrir Pasta de Campanhas no Drive ↗</a>
+        </article>
+      </div>
+
+      <!-- EMBEDS DO CANVA -->
+      <div class="grid-2">
+        <!-- Cartilha Media Training -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Design Editorial • Cartilha</span>
+            <h3 class="card-headline">Cartilha sobre Media Training — Como falar com a mídia? | O SACI</h3>
+            <div style="position: relative; width: 100%; height: 0; padding-top: 141.8919%; padding-bottom: 0; border: 1px solid var(--border); margin: 14px 0; overflow: hidden;">
+              <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;" src="https://www.canva.com/design/DAHK5280dTg/eChzyxfSdONV2APxIOSV4Q/view?embed" allowfullscreen></iframe>
+            </div>
+          </div>
+          <a class="btn-read" href="https://www.canva.com/design/DAHK5280dTg/eChzyxfSdONV2APxIOSV4Q/view?utm_content=DAHK5280dTg&utm_campaign=designshare&utm_medium=embeds&utm_source=link" target="_blank" rel="noopener">Abrir no Canva ↗</a>
+        </article>
+
+        <!-- Folder Redução de Danos -->
+        <article class="editorial-card">
+          <div>
+            <span class="tag">Design Gráfico • Material Informativo</span>
+            <h3 class="card-headline">Folder sobre Redução de Danos — FOLDER_RD_OSACI</h3>
+            <div style="position: relative; width: 100%; height: 0; padding-top: 70.7071%; padding-bottom: 0; border: 1px solid var(--border); margin: 14px 0; overflow: hidden;">
+              <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;" src="https://www.canva.com/design/DAHLnVVYOVM/UsQjw2TBoakWx6Oa-CnEGw/view?embed" allowfullscreen></iframe>
+            </div>
+          </div>
+          <a class="btn-read" href="https://www.canva.com/design/DAHLnVVYOVM/UsQjw2TBoakWx6Oa-CnEGw/view?utm_content=DAHLnVVYOVM&utm_campaign=designshare&utm_medium=embeds&utm_source=link" target="_blank" rel="noopener">Abrir no Canva ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6. QUEM EU SOU ==================== -->
+    <section id="sobre" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">QUEM EU SOU</h2>
+        <span class="section-kicker">Perfil profissional, trajetória e contato</span>
+      </div>
+
+      <div class="bio-grid">
+        <!-- ESPAÇO PARA FOTO -->
+        <div class="bio-photo-frame">
+          <!-- Para inserir sua foto, troque a div abaixo por: <img src="sua-foto.jpg" alt="Aline Assis"> -->
+          <div class="bio-photo-placeholder">
+            <strong>[ESPAÇO PARA SUA FOTO]</strong>
+            <br>
+            <span>Substitua no HTML pela tag &lt;img src="sua-foto.jpg"&gt;</span>
+          </div>
+          <p class="bio-caption">Aline Assis • Jornalista e Produtora Multimídia</p>
+        </div>
+
+        <!-- ESPAÇO PARA TEXTO DE BIOGRAFIA -->
+        <div class="bio-text">
+          <h2>ALINE ASSIS</h2>
+          <p>
+            <strong>[INSIRA AQUI SUA BIOGRAFIA]</strong> — Jornalista, produtora audiovisual, designer editorial e pesquisadora com atuação em reportagem investigativa, cobertura cultural, comunicação pública e narrativas digitais.
+          </p>
+          <p>
+            Com experiência na produção de grandes reportagens, documentários, radiojornalismo (<em>Giro RMC</em>), comunicação institucional e projetos editoriais, une apuração rigorosa, estética gráfica e linguagem multiplataforma para contar histórias de interesse público.
+          </p>
+          <p>
+            Também desenvolve pesquisas na interface entre comunicação e tecnologia — incluindo estudos sobre inteligências artificiais conversacionais (<em>Chatbot Nanã</em>) — e mantém a publicação autoral <em>Tramas e Trincas</em> no Substack.
+          </p>
+
+          <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="btn-read" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">Conectar no LinkedIn</a>
+            <a class="btn-read" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener">Currículo Lattes</a>
+            <a class="btn-read" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">Instagram @blesqbl0m</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    ALINE ASSIS • PORTFÓLIO JORNALÍSTICO & MULTIMÍDIA • TODOS OS DIREITOS RESERVADOS
+  </footer>
+
+  <!-- SCRIPT DE NAVEGAÇÃO ENTRE ABAS + EMBED DO SUBSTACK -->
+  <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
+  <script>
+    function openTab(tabId, btnElement) {
+      // Esconde todas as seções
+      document.querySelectorAll('.tab-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Remove estado ativo de todos os botões
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Ativa a seção escolhida
+      document.getElementById(tabId).classList.add('active');
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTabByName(tabId) {
+      const buttons = document.querySelectorAll('.nav-btn');
+      const map = { inicio: 0, textos: 1, audio: 2, videos: 3, design: 4, sobre: 5 };
+      openTab(tabId, buttons[map[tabId]]);
+    }
+  </script>
+</body>
+</html>
