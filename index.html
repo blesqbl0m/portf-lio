@@ -136,7 +136,6 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      position: relative;
     }
 
     .masthead-city {
@@ -175,6 +174,12 @@
       max-width: 1200px;
       margin: 0 auto;
       padding: 36px 24px 72px;
+    }
+
+    .container-wide {
+      max-width: 96vw;
+      margin: 0 auto;
+      padding: 36px 2vw 72px;
     }
 
     .tab-section {
@@ -235,7 +240,7 @@
       line-height: 1;
     }
 
-    /* ==================== HOME (SUMÁRIO BAUHAUS SEM CONTEÚDO REPETIDO) ==================== */
+    /* ==================== HOME (ÍNDICE GRÁFICO BAUHAUS) ==================== */
     .bauhaus-home-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -258,7 +263,7 @@
       justify-content: space-between;
       min-height: 250px;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: background-color 0.15s ease;
       text-align: left;
       border: none;
     }
@@ -270,7 +275,6 @@
     .home-tile.tile-red { border-top: 10px solid var(--bauhaus-red); }
     .home-tile.tile-blue { border-top: 10px solid var(--bauhaus-blue); }
     .home-tile.tile-yellow { border-top: 10px solid var(--bauhaus-yellow); }
-    .home-tile.tile-black { border-top: 10px solid var(--ink); }
 
     .tile-number {
       font-family: var(--font-mono);
@@ -379,7 +383,8 @@
       overflow: hidden;
       border: 2px solid var(--ink);
       margin-bottom: 14px;
-      background: #111;
+      background: #e9e8e3;
+      position: relative;
     }
 
     .press-image-link img {
@@ -446,7 +451,7 @@
       width: 100%;
       height: 460px;
       border: 2px solid var(--ink);
-      background: #111;
+      background: #141414;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -497,8 +502,8 @@
       border: 2px solid var(--ink);
       font-family: var(--font-impact);
       font-size: 1.3rem;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       cursor: pointer;
       z-index: 10;
       display: flex;
@@ -517,25 +522,32 @@
     /* PESQUISA */
     .research-frame {
       width: 100%;
-      height: 580px;
+      height: 620px;
       border: 3px solid var(--ink);
       background: #fff;
-      margin-bottom: 36px;
     }
 
-    /* FOTOGRAFIA FLICKR */
-    .flickr-container {
+    /* FOTOGRAFIA FLICKR EM LARGURA QUASE TOTAL */
+    .flickr-full-stage {
+      width: 100%;
+      min-height: 82vh;
       border: 3px solid var(--ink);
-      background: var(--surface);
-      padding: 20px;
-      text-align: center;
+      background: #111;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       box-shadow: 8px 8px 0px var(--bauhaus-blue);
     }
 
-    .flickr-container img {
-      max-width: 100%;
-      height: auto;
-      border: 2px solid var(--ink);
+    .flickr-full-stage iframe,
+    .flickr-full-stage img {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 78vh;
+      object-fit: contain;
+      border: none;
     }
 
     /* BOTÃO BAUHAUS */
@@ -579,21 +591,6 @@
       padding: 12px;
       background: var(--surface);
       box-shadow: 8px 8px 0px var(--bauhaus-red);
-    }
-
-    .bio-photo-placeholder {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #141414;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
     }
 
     .bio-photo-frame img {
@@ -670,7 +667,7 @@
     <p class="masthead-areas">JORNALISMO • AUDIOVISUAL • DESIGN EDITORIAL • PESQUISA</p>
   </div>
 
-  <main class="container">
+  <main class="container" id="mainContainer">
 
     <!-- ==================== 1. PÁGINA INICIAL (ÍNDICE GRÁFICO BAUHAUS) ==================== -->
     <section id="inicio" class="tab-section active">
@@ -687,7 +684,7 @@
           <span class="tile-number">02 // SONORO</span>
           <div>
             <h2 class="tile-title">ÁUDIO</h2>
-            <p class="tile-sub">Radiojornalismo & Produção</p>
+            <p class="tile-sub">Radiojornalismo & Podcast</p>
           </div>
         </button>
 
@@ -719,13 +716,13 @@
           <span class="tile-number">06 // CIÊNCIA</span>
           <div>
             <h2 class="tile-title">PESQUISA</h2>
-            <p class="tile-sub">Chatbot Nanã & Artigos Científicos</p>
+            <p class="tile-sub">Chatbot Nanã</p>
           </div>
         </button>
       </div>
     </section>
 
-    <!-- ==================== 2. TEXTOS (GRADE PADRONIZADA 2 POR LINHA) ==================== -->
+    <!-- ==================== 2. TEXTOS (8 MATÉRIAS EM 4 LINHAS SIMÉTRICAS) ==================== -->
     <section id="textos" class="tab-section">
       <div class="section-header">
         <span class="shape-circle"></span>
@@ -741,7 +738,7 @@
               <span class="tag-pub">Tramas e Trincas (Substack)</span>
             </div>
             <a class="press-image-link" href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem" target="_blank" rel="noopener">
-              <img src="estacao-cultura.jpg" alt="Trem Intercidades na Estação Cultura" />
+              <img src="estacao-cultura.jpg" onerror="this.onerror=null;this.src='estacao-cultura.png';" alt="Trem Intercidades na Estação Cultura" />
             </a>
             <h3 class="card-headline">
               <a href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem" target="_blank" rel="noopener">
@@ -751,7 +748,7 @@
           </div>
         </article>
 
-        <!-- Texto 2 (Com imagem osaci.jpg solicitada) -->
+        <!-- Texto 2 -->
         <article class="editorial-card accent-blue">
           <div>
             <div class="meta-bar">
@@ -759,7 +756,7 @@
               <span class="tag-pub">Tramas e Trincas (Substack)</span>
             </div>
             <a class="press-image-link" href="https://tramasetrincas.substack.com/p/o-chao-de-terra-e-o-teto-de-vidro" target="_blank" rel="noopener">
-              <img src="osaci.jpg" alt="O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil?" />
+              <img src="osaci.jpg" onerror="this.onerror=null;this.src='osaci_2.jpg';" alt="O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil?" />
             </a>
             <h3 class="card-headline">
               <a href="https://tramasetrincas.substack.com/p/o-chao-de-terra-e-o-teto-de-vidro" target="_blank" rel="noopener">
@@ -769,8 +766,44 @@
           </div>
         </article>
 
-        <!-- Texto 3 -->
+        <!-- Texto 3 (EMDEC 1) -->
         <article class="editorial-card accent-yellow">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Diversidade & Serviço Público</span>
+              <span class="tag-pub">EMDEC</span>
+            </div>
+            <a class="press-image-link" href="https://www.emdec.com.br/na-emdec-cr-lgbt-aborda-respeito-a-diversidade-no-atendimento-ao-publico/" target="_blank" rel="noopener">
+              <img src="image_a2a2f0.jpg" alt="Na Emdec, CR LGBT aborda respeito à diversidade no atendimento ao público" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://www.emdec.com.br/na-emdec-cr-lgbt-aborda-respeito-a-diversidade-no-atendimento-ao-publico/" target="_blank" rel="noopener">
+                Na Emdec, CR LGBT aborda respeito à diversidade no atendimento ao público
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <!-- Texto 4 (EMDEC 2) -->
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Educação & Mobilidade</span>
+              <span class="tag-pub">EMDEC</span>
+            </div>
+            <a class="press-image-link" href="https://www.emdec.com.br/emdec-promove-atividades-sobre-educacao-no-transito/" target="_blank" rel="noopener">
+              <img src="image_a2a600.jpg" alt="Emdec promove atividades sobre educação no trânsito" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://www.emdec.com.br/emdec-promove-atividades-sobre-educacao-no-transito/" target="_blank" rel="noopener">
+                Emdec promove atividades sobre educação no trânsito
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <!-- Texto 5 -->
+        <article class="editorial-card accent-blue">
           <div>
             <div class="meta-bar">
               <span class="tag-editorial">Cobertura Cultural</span>
@@ -787,8 +820,8 @@
           </div>
         </article>
 
-        <!-- Texto 4 -->
-        <article class="editorial-card accent-red">
+        <!-- Texto 6 -->
+        <article class="editorial-card accent-yellow">
           <div>
             <div class="meta-bar">
               <span class="tag-editorial">Artes & Memória</span>
@@ -805,15 +838,15 @@
           </div>
         </article>
 
-        <!-- Texto 5 -->
-        <article class="editorial-card accent-blue">
+        <!-- Texto 7 -->
+        <article class="editorial-card accent-red">
           <div>
             <div class="meta-bar">
               <span class="tag-editorial">Texto de Opinião</span>
               <span class="tag-pub">Tramas e Trincas (Substack)</span>
             </div>
             <a class="press-image-link" href="https://tramasetrincas.substack.com/p/o-preco-humano-do-progresso-em-jaguariuna" target="_blank" rel="noopener">
-              <img src="jaguariuna.jpg" alt="O preço humano do progresso em Jaguariúna" />
+              <img src="jaguariuna.jpg" onerror="this.onerror=null;this.src='jaguariuna.png';" alt="O preço humano do progresso em Jaguariúna" />
             </a>
             <h3 class="card-headline">
               <a href="https://tramasetrincas.substack.com/p/o-preco-humano-do-progresso-em-jaguariuna" target="_blank" rel="noopener">
@@ -823,8 +856,8 @@
           </div>
         </article>
 
-        <!-- Texto 6 -->
-        <article class="editorial-card accent-yellow">
+        <!-- Texto 8 -->
+        <article class="editorial-card accent-blue">
           <div>
             <div class="meta-bar">
               <span class="tag-editorial">Ensaio</span>
@@ -843,22 +876,44 @@
       </div>
     </section>
 
-    <!-- ==================== 3. ÁUDIO ==================== -->
+    <!-- ==================== 3. ÁUDIO (GIRO RMC + PODCAST TRAMAS & TRINCAS) ==================== -->
     <section id="audio" class="tab-section">
       <div class="section-header">
         <span class="shape-triangle"></span>
         <h2 class="section-title">ÁUDIO</h2>
       </div>
 
-      <article class="editorial-card accent-yellow">
-        <div class="meta-bar">
-          <span class="tag-editorial">Radiojornalismo</span>
-          <span class="tag-pub">SoundCloud</span>
-        </div>
-        <h3 class="card-headline">GIRO RMC</h3>
-        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2454064812%3Fsecret_token%3Ds-1JzjbJppG0d&color=%23d92b2b&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
-        <p class="card-role">Reportagem • Produção • Pós-Produção</p>
-      </article>
+      <div class="grid-2">
+        <!-- Áudio 1: Giro RMC -->
+        <article class="editorial-card accent-yellow">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Radiojornalismo</span>
+              <span class="tag-pub">SoundCloud</span>
+            </div>
+            <h3 class="card-headline">GIRO RMC</h3>
+            <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2454064812%3Fsecret_token%3Ds-1JzjbJppG0d&color=%23d92b2b&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+          </div>
+          <p class="card-role">Reportagem • Produção • Pós-Produção</p>
+        </article>
+
+        <!-- Áudio 2: Podcast Tramas & Trincas Ep 01 -->
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Podcast Autoral</span>
+              <span class="tag-pub">Substack</span>
+            </div>
+            <h3 class="card-headline">Tramas & Trincas | Ep. 01 | A Primeira Fresta</h3>
+            <div class="substack-post-embed">
+              <p lang="pt">Tramas & Trincas | Ep. 01 | A Primeira Fresta por Blesq</p>
+              <p>Sobre aquilo que parte sem nunca ter chego</p>
+              <a data-post-link href="https://tramasetrincas.substack.com/p/tramas-and-trincas-ep-01-a-primeira">Ler no Substack</a>
+            </div>
+          </div>
+          <p class="card-role">Roteiro • Locução • Edição Sonora</p>
+        </article>
+      </div>
     </section>
 
     <!-- ==================== 4. VÍDEOS (2 POR LINHA SIMÉTRICOS) ==================== -->
@@ -869,7 +924,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Vídeo 1 -->
         <article class="editorial-card accent-blue">
           <div>
             <div class="video-wrapper">
@@ -880,7 +934,6 @@
           </div>
         </article>
 
-        <!-- Vídeo 2 -->
         <article class="editorial-card accent-red">
           <div>
             <div class="video-wrapper">
@@ -891,7 +944,6 @@
           </div>
         </article>
 
-        <!-- Vídeo 3 -->
         <article class="editorial-card accent-yellow">
           <div>
             <div class="video-wrapper">
@@ -902,7 +954,6 @@
           </div>
         </article>
 
-        <!-- Vídeo 4 -->
         <article class="editorial-card accent-blue">
           <div>
             <div class="video-wrapper">
@@ -915,7 +966,7 @@
       </div>
     </section>
 
-    <!-- ==================== 5. DESIGN (SEM DESCRIÇÕES + CARROSSEL) ==================== -->
+    <!-- ==================== 5. DESIGN (CARROSSEL + PDF + CANVA) ==================== -->
     <section id="design" class="tab-section">
       <div class="section-header">
         <span class="shape-circle"></span>
@@ -951,12 +1002,12 @@
           </div>
         </article>
 
-        <!-- Seção 3: Diagramação Grande Reportagem (PDF incorporado no mesmo padrão) -->
+        <!-- Seção 3: Diagramação Grande Reportagem (PDF) -->
         <article class="editorial-card accent-yellow">
           <div>
             <div class="meta-bar">
               <span class="tag-editorial">Diagramação Jornalística</span>
-              <span class="tag-pub">Revista Digital</span>
+              <a class="tag-pub" href="REPORTAGEM_ASSEDIO_TRABALHO.pdf" target="_blank" rel="noopener" style="text-decoration: none;">Abrir PDF ↗</a>
             </div>
             <h3 class="card-headline">Reportagem sobre Assédio | Diagramação</h3>
             <div class="design-embed-box">
@@ -965,7 +1016,7 @@
           </div>
         </article>
 
-        <!-- Seção 4: Carrossel de Campanhas de Comunicação Interna -->
+        <!-- Seção 4: Carrossel de Campanhas de Comunicação Interna (Nomes exatos com fallback de extensão) -->
         <article class="editorial-card accent-red">
           <div>
             <div class="meta-bar">
@@ -979,35 +1030,35 @@
               <button class="carousel-arrow carousel-next" onclick="moveSlide(1)" aria-label="Próxima">&#9654;</button>
 
               <div class="carousel-slide active">
-                <img src="Capa.jpg" alt="Capa" />
+                <img data-base="Capa" alt="Capa" />
                 <div class="carousel-caption"><span>Capa</span><span>1 / 8</span></div>
               </div>
               <div class="carousel-slide">
-                <img src="agosto-lilas.jpg" alt="Agosto Lilás" />
+                <img data-base="agosto lilás" alt="Agosto Lilás" />
                 <div class="carousel-caption"><span>Agosto Lilás</span><span>2 / 8</span></div>
               </div>
               <div class="carousel-slide">
-                <img src="dia-das-maes.jpg" alt="Dia das Mães" />
+                <img data-base="dia das mães" alt="Dia das Mães" />
                 <div class="carousel-caption"><span>Dia das Mães</span><span>3 / 8</span></div>
               </div>
               <div class="carousel-slide">
-                <img src="dia-dos-pais.jpg" alt="Dia dos Pais" />
+                <img data-base="dia dos pais" alt="Dia dos Pais" />
                 <div class="carousel-caption"><span>Dia dos Pais</span><span>4 / 8</span></div>
               </div>
               <div class="carousel-slide">
-                <img src="setembro-amarelo.jpg" alt="Setembro Amarelo" />
+                <img data-base="setembro amarelo" alt="Setembro Amarelo" />
                 <div class="carousel-caption"><span>Setembro Amarelo</span><span>5 / 8</span></div>
               </div>
               <div class="carousel-slide">
-                <img src="outubro-rosa.jpg" alt="Outubro Rosa" />
+                <img data-base="outubro rosa" alt="Outubro Rosa" />
                 <div class="carousel-caption"><span>Outubro Rosa</span><span>6 / 8</span></div>
               </div>
               <div class="carousel-slide">
-                <img src="novembro-azul.jpg" alt="Novembro Azul" />
+                <img data-base="novembro azul" alt="Novembro Azul" />
                 <div class="carousel-caption"><span>Novembro Azul</span><span>7 / 8</span></div>
               </div>
               <div class="carousel-slide">
-                <img src="pessoa-estagiaria.jpg" alt="Pessoa Estagiária" />
+                <img data-base="pessoa estagiaria" alt="Pessoa Estagiária" />
                 <div class="carousel-caption"><span>Pessoa Estagiária</span><span>8 / 8</span></div>
               </div>
             </div>
@@ -1016,60 +1067,34 @@
       </div>
     </section>
 
-    <!-- ==================== 6. FOTOGRAFIA (FLICKR) ==================== -->
+    <!-- ==================== 6. FOTOGRAFIA (FLICKR EM LARGURA QUASE TOTAL) ==================== -->
     <section id="fotografia" class="tab-section">
-      <div class="section-header">
+      <div class="section-header" style="max-width: 1200px; margin: 0 auto 24px;">
         <span class="shape-square"></span>
         <h2 class="section-title">FOTOGRAFIA</h2>
       </div>
 
-      <div class="flickr-container">
-        <a data-flickr-embed="true" href="https://www.flickr.com/photos/79431248@N08" title="">
+      <div class="flickr-full-stage">
+        <a data-flickr-embed="true" data-header="true" data-footer="true" href="https://www.flickr.com/photos/79431248@N08" title="Acervo Fotográfico Aline Assis">
           <img src="https://live.staticflickr.com/2820/33441023963_eb46861e0d_h.jpg" width="1600" height="1200" alt="Acervo Fotográfico Aline Assis" />
         </a>
-        <script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <script async src="https://embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
       </div>
     </section>
 
-    <!-- ==================== 7. PESQUISA (CHATBOT NANÃ + APRESENTAÇÕES) ==================== -->
+    <!-- ==================== 7. PESQUISA (APENAS CHATBOT NANÃ) ==================== -->
     <section id="pesquisa" class="tab-section">
       <div class="section-header">
         <span class="shape-triangle"></span>
-        <h2 class="section-title">PESQUISA & APRESENTAÇÕES</h2>
+        <h2 class="section-title">PESQUISA</h2>
       </div>
 
-      <!-- Chatbot Nanã incorporado exclusivamente aqui -->
       <div class="meta-bar">
-        <span class="tag-editorial">Iniciação Científica CNPq • Grupo Solaris (PUC-Campinas)</span>
+        <span class="tag-editorial">Chatbot Nanã</span>
         <a class="tag-pub" href="https://blesqbl0m.github.io/chatbot-nana/" target="_blank" rel="noopener" style="text-decoration: none;">Abrir Plataforma ↗</a>
       </div>
-      <h3 class="card-headline">Chatbot Nanã — Letramento Racial Crítico e Inteligência Artificial</h3>
+      <h3 class="card-headline">Chatbot Nanã</h3>
       <iframe class="research-frame" src="https://blesqbl0m.github.io/chatbot-nana/" title="Pesquisa sobre Chatbot Nanã" loading="lazy"></iframe>
-
-      <!-- Artigos e Apresentações Científicas -->
-      <div class="grid-2">
-        <article class="editorial-card accent-blue">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Artigo Científico • 2026</span>
-              <span class="tag-pub">UNITAU & PUC-SP</span>
-            </div>
-            <h4 class="card-headline">Revista Educação e Transformação Social & 7º Congresso de Inteligência Artificial da PUC-SP</h4>
-            <p class="card-role">Pesquisa aplicada sobre letramento racial crítico e Leis 10.639/2003 e 11.645/2008</p>
-          </div>
-        </article>
-
-        <article class="editorial-card accent-yellow">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Comunicações Orais & Pôsteres</span>
-              <span class="tag-pub">Congressos Nacionais</span>
-            </div>
-            <h4 class="card-headline">29º Intercom Sudeste • XVIII Simpósio Nacional da ABCiber • Encontro de Iniciação Científica PUC-Campinas</h4>
-            <p class="card-role">Apresentação de resultados parciais e arquitetura metodológica</p>
-          </div>
-        </article>
-      </div>
     </section>
 
     <!-- ==================== 8. QUEM EU SOU ==================== -->
@@ -1081,12 +1106,7 @@
 
       <div class="bio-grid">
         <div class="bio-photo-frame">
-          <!-- Substitua a div abaixo por <img src="perfil.jpg" alt="Aline Assis"> -->
-          <div class="bio-photo-placeholder">
-            <strong>[FOTO DE PERFIL]</strong>
-            <br>
-            <span>Suba "perfil.jpg" no GitHub e ative a tag &lt;img&gt;</span>
-          </div>
+          <img src="perfil.jpg" onerror="this.onerror=null;this.src='perfil.png';" alt="Aline Assis" />
         </div>
 
         <div class="bio-text">
@@ -1095,7 +1115,7 @@
             Cientista Social formada pela Pontifícia Universidade Católica de Campinas (PUC-Campinas) e graduanda em Jornalismo pela mesma instituição, com atuação transversal em reportagem investigativa, produção audiovisual, design editorial e comunicação interna.
           </p>
           <p>
-            Pesquisadora bolsista de Iniciação Científica (CNPq) no Grupo de Pesquisa Solaris, investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
+            Pesquisadora bolsista de Iniciação Científica (CNPq), investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
           </p>
           <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
             <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -1112,6 +1132,7 @@
     ALINE ASSIS • CAMPINAS / SP • JORNALISMO • AUDIOVISUAL • DESIGN EDITORIAL • PESQUISA
   </footer>
 
+  <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
   <script>
     function openTab(tabId, btnElement) {
       document.querySelectorAll('.tab-section').forEach(section => {
@@ -1124,6 +1145,14 @@
       if (btnElement) {
         btnElement.classList.add('active');
       }
+
+      const mainContainer = document.getElementById('mainContainer');
+      if (tabId === 'fotografia') {
+        mainContainer.className = 'container-wide';
+      } else {
+        mainContainer.className = 'container';
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1141,6 +1170,20 @@
       };
       openTab(tabId, buttons[map[tabId]]);
     }
+
+    // Carregamento inteligente de imagens do carrossel (testa .jpg, .png, .jpeg e sem extensão)
+    document.querySelectorAll('#campaignCarousel img[data-base]').forEach(img => {
+      const base = encodeURIComponent(img.getAttribute('data-base'));
+      const candidates = [`${base}.jpg`, `${base}.png`, `${base}.jpeg`, `${base}.JPG`, `${base}`];
+      let idx = 0;
+      function tryNext() {
+        if (idx < candidates.length) {
+          img.src = candidates[idx++];
+        }
+      }
+      img.onerror = tryNext;
+      tryNext();
+    });
 
     let currentSlide = 0;
     function moveSlide(step) {
