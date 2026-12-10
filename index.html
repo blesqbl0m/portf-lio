@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aline Assis | Portfólio Jornalístico & Multimídia</title>
+  
+  <!-- Fontes de apoio editorial para combinar com IMPACT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #f7f7f5;
+      --ink: #0a0a0a;
+      --muted: #4a4a4a;
+      --border: #0a0a0a;
+      --light-border: #d4d4d0;
+      --font-impact: Impact, 'Anton', 'Arial Narrow Bold', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BARRA SUPERIOR FIXA */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg);
+      border-bottom: 3px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    /* MENU ESQUERDA */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-family: var(--font-impact);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .nav-btn.active {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    /* REDES SOCIAIS DIREITA */
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 8px;
+      border: 1px solid var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .social-link:hover {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* CABEÇALHO DE JORNAL (MASTHEAD) */
+    .masthead {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 0;
+      margin-bottom: 16px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-impact);
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      letter-spacing: 0.03em;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .masthead-sub {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TÍTULOS DE SEÇÃO */
+    .section-header {
+      border-bottom: 3px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-impact);
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* GRIDS EDITORIAL */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(
