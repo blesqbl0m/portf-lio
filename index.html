@@ -468,6 +468,19 @@
       overflow: hidden;
     }
 
+    /* CARROSSEL DE CERTIFICADOS (MAIS ALTO PARA LEITURA NÍTIDA) */
+    .cert-carousel-wrapper {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      border: 3px solid var(--ink);
+      background: #181818;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
     .carousel-slide {
       display: none;
       width: 100%;
@@ -483,14 +496,21 @@
 
     .carousel-slide img {
       width: 100%;
-      height: calc(100% - 38px);
+      height: calc(100% - 42px);
       object-fit: contain;
       background: #181818;
     }
 
+    .carousel-slide iframe {
+      width: 100%;
+      height: calc(100% - 42px);
+      border: none;
+      background: #ffffff;
+    }
+
     .carousel-caption {
       width: 100%;
-      height: 38px;
+      height: 42px;
       background: var(--ink);
       color: #fff;
       font-family: var(--font-mono);
@@ -500,25 +520,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 0 16px;
+      gap: 12px;
+    }
+
+    .carousel-caption a {
+      color: var(--bauhaus-yellow);
+      text-decoration: none;
+    }
+
+    .carousel-caption a:hover {
+      text-decoration: underline;
     }
 
     .carousel-arrow {
       position: absolute;
-      top: 45%;
+      top: 46%;
       transform: translateY(-50%);
       background: var(--bauhaus-yellow);
       color: var(--ink);
       border: 2px solid var(--ink);
       font-family: var(--font-impact);
       font-size: 1.3rem;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       cursor: pointer;
       z-index: 10;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.15s ease;
     }
 
     .carousel-arrow:hover {
@@ -526,8 +557,8 @@
       color: #fff;
     }
 
-    .carousel-prev { left: 10px; }
-    .carousel-next { right: 10px; }
+    .carousel-prev { left: 12px; }
+    .carousel-next { right: 12px; }
 
     /* PESQUISA */
     .research-frame {
@@ -535,6 +566,7 @@
       height: 620px;
       border: 3px solid var(--ink);
       background: #fff;
+      margin-bottom: 48px;
     }
 
     /* FOTOGRAFIA — MOSAICO FLICKR (3 COLUNAS X 5 LINHAS = 15 FOTOS) */
@@ -703,10 +735,9 @@
 
   <main class="container" id="mainContainer">
 
-    <!-- ==================== 1. PÁGINA INICIAL (CORES BAUHAUS SEM REPETIÇÃO ADJACENTE) ==================== -->
+    <!-- ==================== 1. PÁGINA INICIAL ==================== -->
     <section id="inicio" class="tab-section active">
       <div class="bauhaus-home-grid">
-        <!-- Linha 1: Vermelho -> Amarelo -> Azul -->
         <button class="home-tile tile-red" onclick="openTabByName('textos')">
           <span class="tile-number">01 // CADERNO</span>
           <div>
@@ -731,7 +762,6 @@
           </div>
         </button>
 
-        <!-- Linha 2: Azul -> Vermelho -> Amarelo (alternado da linha superior) -->
         <button class="home-tile tile-blue" onclick="openTabByName('design')">
           <span class="tile-number">04 // GRÁFICO</span>
           <div>
@@ -752,13 +782,13 @@
           <span class="tile-number">06 // CIÊNCIA</span>
           <div>
             <h2 class="tile-title">PESQUISA</h2>
-            <p class="tile-sub">Chatbot Nanã</p>
+            <p class="tile-sub">Chatbot Nanã & Certificados</p>
           </div>
         </button>
       </div>
     </section>
 
-    <!-- ==================== 2. QUEM EU SOU (SEM MASTHEAD, FOTO E TEXTO AMPLIADOS) ==================== -->
+    <!-- ==================== 2. QUEM EU SOU ==================== -->
     <section id="sobre" class="tab-section">
       <div class="section-header">
         <span class="shape-circle"></span>
@@ -787,7 +817,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. TEXTOS (CORES HARMONIZADAS EM ZIGUE-ZAGUE) ==================== -->
+    <!-- ==================== 3. TEXTOS ==================== -->
     <section id="textos" class="tab-section">
       <div class="section-header">
         <span class="shape-circle"></span>
@@ -795,7 +825,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Linha 1: Vermelho | Azul -->
         <article class="editorial-card accent-red">
           <div>
             <div class="meta-bar">
@@ -830,7 +859,6 @@
           </div>
         </article>
 
-        <!-- Linha 2: Amarelo | Vermelho -->
         <article class="editorial-card accent-yellow">
           <div>
             <div class="meta-bar">
@@ -865,7 +893,6 @@
           </div>
         </article>
 
-        <!-- Linha 3: Azul | Amarelo -->
         <article class="editorial-card accent-blue">
           <div>
             <div class="meta-bar">
@@ -900,7 +927,6 @@
           </div>
         </article>
 
-        <!-- Linha 4: Vermelho | Azul -->
         <article class="editorial-card accent-red">
           <div>
             <div class="meta-bar">
@@ -983,7 +1009,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Linha 1: Os dois documentários no topo -->
         <article class="editorial-card accent-red">
           <div>
             <div class="video-wrapper">
@@ -1004,7 +1029,6 @@
           </div>
         </article>
 
-        <!-- Linha 2: Varal Cultural e Dica de Leitura -->
         <article class="editorial-card accent-yellow">
           <div>
             <div class="video-wrapper">
@@ -1027,7 +1051,7 @@
       </div>
     </section>
 
-    <!-- ==================== 6. DESIGN (CORES HARMONIZADAS) ==================== -->
+    <!-- ==================== 6. DESIGN ==================== -->
     <section id="design" class="tab-section">
       <div class="section-header">
         <span class="shape-circle"></span>
@@ -1035,7 +1059,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Linha 1: Vermelho | Azul -->
         <article class="editorial-card accent-red">
           <div>
             <div class="meta-bar">
@@ -1062,7 +1085,6 @@
           </div>
         </article>
 
-        <!-- Linha 2: Amarelo | Vermelho -->
         <article class="editorial-card accent-yellow">
           <div>
             <div class="meta-bar">
@@ -1085,8 +1107,8 @@
             <h3 class="card-headline">Campanhas Institucionais</h3>
 
             <div class="carousel-wrapper" id="campaignCarousel">
-              <button class="carousel-arrow carousel-prev" onclick="moveSlide(-1)" aria-label="Anterior">&#9664;</button>
-              <button class="carousel-arrow carousel-next" onclick="moveSlide(1)" aria-label="Próxima">&#9654;</button>
+              <button class="carousel-arrow carousel-prev" onclick="moveCampaignSlide(-1)" aria-label="Anterior">&#9664;</button>
+              <button class="carousel-arrow carousel-next" onclick="moveCampaignSlide(1)" aria-label="Próxima">&#9654;</button>
 
               <div class="carousel-slide active">
                 <img data-base="Capa" alt="Dia das Mães" />
@@ -1180,19 +1202,87 @@
       </div>
     </section>
 
-    <!-- ==================== 8. PESQUISA ==================== -->
+    <!-- ==================== 8. PESQUISA (CHATBOT NANÃ + CARROSSEL DE CERTIFICADOS) ==================== -->
     <section id="pesquisa" class="tab-section">
       <div class="section-header">
         <span class="shape-triangle"></span>
         <h2 class="section-title">PESQUISA</h2>
       </div>
 
+      <!-- Bloco 1: Chatbot Nanã -->
       <div class="meta-bar">
         <span class="tag-editorial">Chatbot Nanã</span>
         <a class="tag-pub" href="https://blesqbl0m.github.io/chatbot-nana/" target="_blank" rel="noopener" style="text-decoration: none;">Abrir Plataforma ↗</a>
       </div>
       <h3 class="card-headline">Chatbot Nanã</h3>
       <iframe class="research-frame" src="https://blesqbl0m.github.io/chatbot-nana/" title="Pesquisa sobre Chatbot Nanã" loading="lazy"></iframe>
+
+      <!-- Bloco 2: Carrossel de Certificados -->
+      <div class="section-header">
+        <span class="shape-circle"></span>
+        <h2 class="section-title">CERTIFICADOS</h2>
+      </div>
+
+      <article class="editorial-card accent-blue">
+        <div class="cert-carousel-wrapper" id="certCarousel">
+          <button class="carousel-arrow carousel-prev" onclick="moveCertSlide(-1)" aria-label="Certificado Anterior">&#9664;</button>
+          <button class="carousel-arrow carousel-next" onclick="moveCertSlide(1)" aria-label="Próximo Certificado">&#9654;</button>
+
+          <!-- Slide 1 -->
+          <div class="carousel-slide active">
+            <img src="certificado-projeto-2025.png" alt="XXX Encontro de Iniciação Científica PUC-Campinas (2025)" />
+            <div class="carousel-caption">
+              <span>XXX Encontro de Iniciação Científica • PUC-Campinas (2025)</span>
+              <span>1 / 6</span>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide">
+            <img src="certificado-abciber.jpg" alt="XVIII Simpósio Nacional da ABCiber (2025)" />
+            <div class="carousel-caption">
+              <span>XVIII Simpósio Nacional da ABCiber • Cásper Líbero (2025)</span>
+              <span>2 / 6</span>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide">
+            <img src="certificado-intercom.jpg" alt="29º Congresso Intercom Sudeste (2026)" />
+            <div class="carousel-caption">
+              <span>29º Congresso Intercom Sudeste • UniFOA (2026)</span>
+              <span>3 / 6</span>
+            </div>
+          </div>
+
+          <!-- Slide 4 (PDF) -->
+          <div class="carousel-slide">
+            <iframe src="certificado-projeto-1.pdf#toolbar=0&navpanes=0" title="XXXI Encontro de Iniciação Científica PIBIC/CNPq"></iframe>
+            <div class="carousel-caption">
+              <span>XXXI Encontro de Iniciação Científica PIBIC/CNPq (2026) — <a href="certificado-projeto-1.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></span>
+              <span>4 / 6</span>
+            </div>
+          </div>
+
+          <!-- Slide 5 (PDF) -->
+          <div class="carousel-slide">
+            <iframe src="certificado-projeto.pdf#toolbar=0&navpanes=0" title="XXXI Encontro de Iniciação Científica FAPIC/Reitoria"></iframe>
+            <div class="carousel-caption">
+              <span>XXXI Encontro de Iniciação Científica FAPIC/Reitoria (2026) — <a href="certificado-projeto.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></span>
+              <span>5 / 6</span>
+            </div>
+          </div>
+
+          <!-- Slide 6 (PDF) -->
+          <div class="carousel-slide">
+            <iframe src="certificado-7ocongressoIA-pucsp.pdf#toolbar=0&navpanes=0" title="7º Congresso de Inteligência Artificial da PUC-SP"></iframe>
+            <div class="carousel-caption">
+              <span>7º Congresso de Inteligência Artificial da PUC-SP (2026) — <a href="certificado-7ocongressoIA-pucsp.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></span>
+              <span>6 / 6</span>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
   </main>
@@ -1226,7 +1316,6 @@
         btnElement.classList.add('active');
       }
 
-      // Oculta o cabeçalho principal apenas na aba QUEM EU SOU
       const masthead = document.getElementById('siteMasthead');
       if (tabId === 'sobre') {
         masthead.classList.add('hidden-masthead');
@@ -1260,7 +1349,7 @@
       openTab(tabId, buttons[map[tabId]]);
     }
 
-    // Fallback automático para a foto osaci (testa variações de nome/extensão no GitHub)
+    // Fallback automático para a foto osaci
     const osaciEl = document.getElementById('osaciImg');
     if (osaciEl) {
       const list = osaciEl.getAttribute('data-candidates').split(',');
@@ -1272,7 +1361,7 @@
       tryOsaci();
     }
 
-    // Carregamento inteligente de imagens do carrossel
+    // Carregamento inteligente de imagens do carrossel de campanhas
     document.querySelectorAll('#campaignCarousel img[data-base]').forEach(img => {
       const base = encodeURIComponent(img.getAttribute('data-base'));
       const candidates = [`${base}.jpg`, `${base}.png`, `${base}.jpeg`, `${base}.JPG`, `${base}`];
@@ -1286,12 +1375,22 @@
       tryNext();
     });
 
-    let currentSlide = 0;
-    function moveSlide(step) {
+    // Carrossel de Campanhas (Design)
+    let currentCampaignSlide = 0;
+    function moveCampaignSlide(step) {
       const slides = document.querySelectorAll('#campaignCarousel .carousel-slide');
-      slides[currentSlide].classList.remove('active');
-      currentSlide = (currentSlide + step + slides.length) % slides.length;
-      slides[currentSlide].classList.add('active');
+      slides[currentCampaignSlide].classList.remove('active');
+      currentCampaignSlide = (currentCampaignSlide + step + slides.length) % slides.length;
+      slides[currentCampaignSlide].classList.add('active');
+    }
+
+    // Carrossel de Certificados (Pesquisa)
+    let currentCertSlide = 0;
+    function moveCertSlide(step) {
+      const slides = document.querySelectorAll('#certCarousel .carousel-slide');
+      slides[currentCertSlide].classList.remove('active');
+      currentCertSlide = (currentCertSlide + step + slides.length) % slides.length;
+      slides[currentCertSlide].classList.add('active');
     }
   </script>
 </body>
