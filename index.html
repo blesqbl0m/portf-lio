@@ -33,7 +33,7 @@
       background-color: var(--bg);
       color: var(--ink);
       font-family: var(--font-serif);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -70,8 +70,9 @@
       border: 2px solid transparent;
       color: var(--ink);
       font-family: var(--font-impact);
+      font-weight: 400;
       font-size: 0.98rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 6px 12px;
       cursor: pointer;
@@ -126,7 +127,7 @@
       fill: currentColor;
     }
 
-    /* CABEÇALHO LIMPO BAUHAUS */
+    /* CABEÇALHO LIMPO BAUHAUS (OCULTO EM QUEM EU SOU) */
     .masthead {
       max-width: 1200px;
       margin: 0 auto;
@@ -136,6 +137,10 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+    }
+
+    .masthead.hidden-masthead {
+      display: none;
     }
 
     .masthead-city {
@@ -153,9 +158,10 @@
 
     .masthead-title {
       font-family: var(--font-impact);
+      font-weight: 400;
       font-size: clamp(3rem, 7vw, 5.2rem);
-      letter-spacing: 0.03em;
-      line-height: 0.95;
+      letter-spacing: 0.06em;
+      line-height: 1;
       text-transform: uppercase;
       margin-bottom: 12px;
     }
@@ -199,7 +205,7 @@
     /* CABEÇALHO DE SEÇÃO COM FORMA BAUHAUS */
     .section-header {
       border-bottom: 4px solid var(--ink);
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       margin-bottom: 32px;
       display: flex;
       align-items: center;
@@ -234,13 +240,14 @@
 
     .section-title {
       font-family: var(--font-impact);
-      font-size: 2.2rem;
-      letter-spacing: 0.04em;
+      font-weight: 400;
+      font-size: 2.25rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      line-height: 1;
+      line-height: 1.1;
     }
 
-    /* ==================== HOME (ÍNDICE GRÁFICO BAUHAUS) ==================== */
+    /* ==================== HOME (ÍNDICE GRÁFICO BAUHAUS HARMONIZADO) ==================== */
     .bauhaus-home-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -286,10 +293,11 @@
 
     .tile-title {
       font-family: var(--font-impact);
+      font-weight: 400;
       font-size: 2.1rem;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      line-height: 1.05;
+      letter-spacing: 0.07em;
+      line-height: 1.15;
       color: var(--ink);
       margin-bottom: 12px;
     }
@@ -358,11 +366,13 @@
       color: var(--ink);
     }
 
+    /* TIPOGRAFIA DE MANCHETE COM ESPAÇAMENTO LEVE E LEGÍVEL */
     .card-headline {
       font-family: var(--font-impact);
-      font-size: 1.55rem;
-      line-height: 1.15;
-      letter-spacing: 0.02em;
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1.28;
+      letter-spacing: 0.055em;
       text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -527,41 +537,61 @@
       background: #fff;
     }
 
-    /* FOTOGRAFIA FLICKR EM LARGURA QUASE TOTAL */
-    .flickr-full-stage {
+    /* FOTOGRAFIA — MOSAICO FLICKR (3 COLUNAS X 5 LINHAS = 15 FOTOS) */
+    .flickr-mosaic-frame {
       width: 100%;
-      min-height: 82vh;
-      border: 3px solid var(--ink);
-      background: #111;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 8px 8px 0px var(--bauhaus-blue);
+      border: 4px solid var(--ink);
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 10px 10px 0px var(--bauhaus-blue);
     }
 
-    .flickr-full-stage iframe,
-    .flickr-full-stage img {
+    .flickr-mosaic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .flickr-mosaic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flickr-cell {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #141414;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flickr-cell iframe,
+    .flickr-cell img {
       width: 100% !important;
-      max-width: 100% !important;
-      min-height: 78vh;
-      object-fit: contain;
+      height: 100% !important;
+      object-fit: cover;
       border: none;
+      display: block;
     }
 
     /* BOTÃO BAUHAUS */
     .btn-bauhaus {
       display: inline-block;
       font-family: var(--font-impact);
-      font-size: 0.95rem;
-      letter-spacing: 0.06em;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       text-decoration: none;
       color: var(--ink);
       background: var(--surface);
       border: 2px solid var(--ink);
-      padding: 8px 16px;
+      padding: 10px 18px;
       margin-top: 12px;
       text-align: center;
       transition: all 0.15s ease;
@@ -572,15 +602,15 @@
       color: #fff;
     }
 
-    /* QUEM EU SOU */
+    /* QUEM EU SOU (FOTO E BIOGRAFIA AMPLIADAS) */
     .bio-grid {
       display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 40px;
+      grid-template-columns: 420px 1fr;
+      gap: 48px;
       align-items: start;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .bio-grid {
         grid-template-columns: 1fr;
       }
@@ -588,9 +618,9 @@
 
     .bio-photo-frame {
       border: 3px solid var(--ink);
-      padding: 12px;
+      padding: 14px;
       background: var(--surface);
-      box-shadow: 8px 8px 0px var(--bauhaus-red);
+      box-shadow: 10px 10px 0px var(--bauhaus-red);
     }
 
     .bio-photo-frame img {
@@ -602,14 +632,18 @@
 
     .bio-text h2 {
       font-family: var(--font-impact);
-      font-size: 2.4rem;
+      font-weight: 400;
+      font-size: 3rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      line-height: 1.1;
+      margin-bottom: 20px;
     }
 
     .bio-text p {
-      font-size: 1.12rem;
-      margin-bottom: 16px;
+      font-size: 1.28rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
       text-align: justify;
     }
 
@@ -632,13 +666,13 @@
       <nav aria-label="Navegação Principal">
         <ul class="nav-tabs">
           <li><button class="nav-btn active" data-color="black" onclick="openTab('inicio', this)">PÁGINA INICIAL</button></li>
+          <li><button class="nav-btn" data-color="black" onclick="openTab('sobre', this)">QUEM EU SOU</button></li>
           <li><button class="nav-btn" data-color="red" onclick="openTab('textos', this)">TEXTOS</button></li>
           <li><button class="nav-btn" data-color="yellow" onclick="openTab('audio', this)">ÁUDIO</button></li>
           <li><button class="nav-btn" data-color="blue" onclick="openTab('videos', this)">VÍDEOS</button></li>
           <li><button class="nav-btn" data-color="red" onclick="openTab('design', this)">DESIGN</button></li>
           <li><button class="nav-btn" data-color="blue" onclick="openTab('fotografia', this)">FOTOGRAFIA</button></li>
           <li><button class="nav-btn" data-color="yellow" onclick="openTab('pesquisa', this)">PESQUISA</button></li>
-          <li><button class="nav-btn" data-color="black" onclick="openTab('sobre', this)">QUEM EU SOU</button></li>
         </ul>
       </nav>
 
@@ -660,8 +694,8 @@
     </div>
   </header>
 
-  <!-- CABEÇALHO EDITORIAL LIMPO -->
-  <div class="masthead">
+  <!-- CABEÇALHO EDITORIAL LIMPO (OCULTADO AUTOMATICAMENTE NA ABA QUEM EU SOU) -->
+  <div class="masthead" id="siteMasthead">
     <span class="masthead-city">CAMPINAS / SP</span>
     <h1 class="masthead-title">ALINE ASSIS</h1>
     <p class="masthead-areas">JORNALISMO • AUDIOVISUAL • DESIGN EDITORIAL • PESQUISA</p>
@@ -669,9 +703,10 @@
 
   <main class="container" id="mainContainer">
 
-    <!-- ==================== 1. PÁGINA INICIAL (ÍNDICE GRÁFICO BAUHAUS) ==================== -->
+    <!-- ==================== 1. PÁGINA INICIAL (CORES BAUHAUS SEM REPETIÇÃO ADJACENTE) ==================== -->
     <section id="inicio" class="tab-section active">
       <div class="bauhaus-home-grid">
+        <!-- Linha 1: Vermelho -> Amarelo -> Azul -->
         <button class="home-tile tile-red" onclick="openTabByName('textos')">
           <span class="tile-number">01 // CADERNO</span>
           <div>
@@ -696,7 +731,8 @@
           </div>
         </button>
 
-        <button class="home-tile tile-red" onclick="openTabByName('design')">
+        <!-- Linha 2: Azul -> Vermelho -> Amarelo (alternado da linha superior) -->
+        <button class="home-tile tile-blue" onclick="openTabByName('design')">
           <span class="tile-number">04 // GRÁFICO</span>
           <div>
             <h2 class="tile-title">DESIGN</h2>
@@ -704,7 +740,7 @@
           </div>
         </button>
 
-        <button class="home-tile tile-blue" onclick="openTabByName('fotografia')">
+        <button class="home-tile tile-red" onclick="openTabByName('fotografia')">
           <span class="tile-number">05 // OLHAR</span>
           <div>
             <h2 class="tile-title">FOTOGRAFIA</h2>
@@ -722,382 +758,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2. TEXTOS (8 MATÉRIAS EM 4 LINHAS SIMÉTRICAS) ==================== -->
-    <section id="textos" class="tab-section">
-      <div class="section-header">
-        <span class="shape-circle"></span>
-        <h2 class="section-title">TEXTOS</h2>
-      </div>
-
-      <div class="grid-2">
-        <!-- Texto 1 -->
-        <article class="editorial-card accent-red">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Reportagem</span>
-              <span class="tag-pub">Tramas e Trincas (Substack)</span>
-            </div>
-            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem" target="_blank" rel="noopener">
-              <img src="estacao-cultura.jpg" onerror="this.onerror=null;this.src='estacao-cultura.png';" alt="Trem Intercidades na Estação Cultura" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem" target="_blank" rel="noopener">
-                Trem Intercidades na Estação Cultura: preservação ou apagamento?
-              </a>
-            </h3>
-          </div>
-        </article>
-
-        <!-- Texto 2 -->
-        <article class="editorial-card accent-blue">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Reportagem</span>
-              <span class="tag-pub">Tramas e Trincas (Substack)</span>
-            </div>
-            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/o-chao-de-terra-e-o-teto-de-vidro" target="_blank" rel="noopener">
-              <img src="osaci.jpg" onerror="this.onerror=null;this.src='osaci_2.jpg';" alt="O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil?" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://tramasetrincas.substack.com/p/o-chao-de-terra-e-o-teto-de-vidro" target="_blank" rel="noopener">
-                O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil?
-              </a>
-            </h3>
-          </div>
-        </article>
-
-        <!-- Texto 3 (EMDEC 1) -->
-        <article class="editorial-card accent-yellow">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Diversidade & Serviço Público</span>
-              <span class="tag-pub">EMDEC</span>
-            </div>
-            <a class="press-image-link" href="https://www.emdec.com.br/na-emdec-cr-lgbt-aborda-respeito-a-diversidade-no-atendimento-ao-publico/" target="_blank" rel="noopener">
-              <img src="image_a2a2f0.jpg" alt="Na Emdec, CR LGBT aborda respeito à diversidade no atendimento ao público" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://www.emdec.com.br/na-emdec-cr-lgbt-aborda-respeito-a-diversidade-no-atendimento-ao-publico/" target="_blank" rel="noopener">
-                Na Emdec, CR LGBT aborda respeito à diversidade no atendimento ao público
-              </a>
-            </h3>
-          </div>
-        </article>
-
-        <!-- Texto 4 (EMDEC 2) -->
-        <article class="editorial-card accent-red">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Educação & Mobilidade</span>
-              <span class="tag-pub">EMDEC</span>
-            </div>
-            <a class="press-image-link" href="https://www.emdec.com.br/emdec-promove-atividades-sobre-educacao-no-transito/" target="_blank" rel="noopener">
-              <img src="image_a2a600.jpg" alt="Emdec promove atividades sobre educação no trânsito" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://www.emdec.com.br/emdec-promove-atividades-sobre-educacao-no-transito/" target="_blank" rel="noopener">
-                Emdec promove atividades sobre educação no trânsito
-              </a>
-            </h3>
-          </div>
-        </article>
-
-        <!-- Texto 5 -->
-        <article class="editorial-card accent-blue">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Cobertura Cultural</span>
-              <span class="tag-pub">Portal Digitais</span>
-            </div>
-            <a class="press-image-link" href="https://digitais.net.br/2025/09/exposicao-mostra-a-imprensa-contra-a-ditadura-militar/" target="_blank" rel="noopener">
-              <img src="Museu-CAPA.jpg" alt="Exposição mostra a imprensa contra a ditadura militar" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://digitais.net.br/2025/09/exposicao-mostra-a-imprensa-contra-a-ditadura-militar/" target="_blank" rel="noopener">
-                Exposição mostra a imprensa contra a ditadura militar
-              </a>
-            </h3>
-          </div>
-        </article>
-
-        <!-- Texto 6 -->
-        <article class="editorial-card accent-yellow">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Artes & Memória</span>
-              <span class="tag-pub">Portal Digitais</span>
-            </div>
-            <a class="press-image-link" href="https://digitais.net.br/2025/10/exposicao-celebra-60-anos-do-macc-e-unicamp/" target="_blank" rel="noopener">
-              <img src="Exposicao-MACC-CAPA.jpg" alt="Exposição celebra 60 anos do MACC e Unicamp" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://digitais.net.br/2025/10/exposicao-celebra-60-anos-do-macc-e-unicamp/" target="_blank" rel="noopener">
-                Exposição celebra 60 anos do MACC e Unicamp
-              </a>
-            </h3>
-          </div>
-        </article>
-
-        <!-- Texto 7 -->
-        <article class="editorial-card accent-red">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Texto de Opinião</span>
-              <span class="tag-pub">Tramas e Trincas (Substack)</span>
-            </div>
-            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/o-preco-humano-do-progresso-em-jaguariuna" target="_blank" rel="noopener">
-              <img src="jaguariuna.jpg" onerror="this.onerror=null;this.src='jaguariuna.png';" alt="O preço humano do progresso em Jaguariúna" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://tramasetrincas.substack.com/p/o-preco-humano-do-progresso-em-jaguariuna" target="_blank" rel="noopener">
-                O preço humano do progresso em Jaguariúna
-              </a>
-            </h3>
-          </div>
-        </article>
-
-        <!-- Texto 8 -->
-        <article class="editorial-card accent-blue">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Ensaio</span>
-              <span class="tag-pub">Tramas e Trincas (Substack)</span>
-            </div>
-            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/entre-estados-memoria-e-po-de-aco" target="_blank" rel="noopener">
-              <img src="volta-redonda.jpg" alt="Entre Estados: Memória e Pó de Aço" />
-            </a>
-            <h3 class="card-headline">
-              <a href="https://tramasetrincas.substack.com/p/entre-estados-memoria-e-po-de-aco" target="_blank" rel="noopener">
-                Entre Estados: Memória e Pó de Aço
-              </a>
-            </h3>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 3. ÁUDIO (GIRO RMC + PODCAST TRAMAS & TRINCAS) ==================== -->
-    <section id="audio" class="tab-section">
-      <div class="section-header">
-        <span class="shape-triangle"></span>
-        <h2 class="section-title">ÁUDIO</h2>
-      </div>
-
-      <div class="grid-2">
-        <!-- Áudio 1: Giro RMC -->
-        <article class="editorial-card accent-yellow">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Radiojornalismo</span>
-              <span class="tag-pub">SoundCloud</span>
-            </div>
-            <h3 class="card-headline">GIRO RMC</h3>
-            <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2454064812%3Fsecret_token%3Ds-1JzjbJppG0d&color=%23d92b2b&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
-          </div>
-          <p class="card-role">Reportagem • Produção • Pós-Produção</p>
-        </article>
-
-        <!-- Áudio 2: Podcast Tramas & Trincas Ep 01 -->
-        <article class="editorial-card accent-red">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Podcast Autoral</span>
-              <span class="tag-pub">Substack</span>
-            </div>
-            <h3 class="card-headline">Tramas & Trincas | Ep. 01 | A Primeira Fresta</h3>
-            <div class="substack-post-embed">
-              <p lang="pt">Tramas & Trincas | Ep. 01 | A Primeira Fresta por Blesq</p>
-              <p>Sobre aquilo que parte sem nunca ter chego</p>
-              <a data-post-link href="https://tramasetrincas.substack.com/p/tramas-and-trincas-ep-01-a-primeira">Ler no Substack</a>
-            </div>
-          </div>
-          <p class="card-role">Roteiro • Locução • Edição Sonora</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 4. VÍDEOS (2 POR LINHA SIMÉTRICOS) ==================== -->
-    <section id="videos" class="tab-section">
-      <div class="section-header">
-        <span class="shape-square"></span>
-        <h2 class="section-title">VÍDEOS</h2>
-      </div>
-
-      <div class="grid-2">
-        <article class="editorial-card accent-blue">
-          <div>
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/PBdln3JEp70?si=fnFUy_pYoYzqeNmY" title="Varal Cultural" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-            <h3 class="card-headline">Varal Cultural</h3>
-            <p class="card-role">Apresentação e Pós-Produção</p>
-          </div>
-        </article>
-
-        <article class="editorial-card accent-red">
-          <div>
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/79uCv6CqmcA?si=OrX9CfoQlGQ8YNqA" title="Documentário Entre Milagres e Memórias" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-            <h3 class="card-headline">Documentário Entre Milagres e Memórias</h3>
-            <p class="card-role">Roteiro, Imagens, Produção e Entrevistas</p>
-          </div>
-        </article>
-
-        <article class="editorial-card accent-yellow">
-          <div>
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/xRLZCbBVy-E?si=m0OrUZY6JlHS44Mb" title="MARI YA DI'TÁ - Minha Terra" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-            <h3 class="card-headline">MARI YA DI'TÁ - Minha Terra</h3>
-            <p class="card-role">Roteiro, Entrevistas e Edição</p>
-          </div>
-        </article>
-
-        <article class="editorial-card accent-blue">
-          <div>
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/5_po_ugnV8Q?si=nRpEGy-b3LPsLpti" title="Dica de leitura - Depois do Baile Verde" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-            <h3 class="card-headline">Dica de leitura - Depois do Baile Verde</h3>
-            <p class="card-role">Roteiro, Entrevista, Imagem e Produção</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 5. DESIGN (CARROSSEL + PDF + CANVA) ==================== -->
-    <section id="design" class="tab-section">
-      <div class="section-header">
-        <span class="shape-circle"></span>
-        <h2 class="section-title">DESIGN</h2>
-      </div>
-
-      <div class="grid-2">
-        <!-- Seção 1: Cartilha Media Training -->
-        <article class="editorial-card accent-red">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Cartilha Editorial</span>
-              <span class="tag-pub">Canva</span>
-            </div>
-            <h3 class="card-headline">Cartilha sobre Media Training</h3>
-            <div class="design-embed-box">
-              <iframe loading="lazy" src="https://www.canva.com/design/DAHK5280dTg/eChzyxfSdONV2APxIOSV4Q/view?embed" allowfullscreen></iframe>
-            </div>
-          </div>
-        </article>
-
-        <!-- Seção 2: Folder Redução de Danos -->
-        <article class="editorial-card accent-blue">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Folder Informativo</span>
-              <span class="tag-pub">Canva</span>
-            </div>
-            <h3 class="card-headline">Folder sobre Redução de Danos</h3>
-            <div class="design-embed-box">
-              <iframe loading="lazy" src="https://www.canva.com/design/DAHLnVVYOVM/UsQjw2TBoakWx6Oa-CnEGw/view?embed" allowfullscreen></iframe>
-            </div>
-          </div>
-        </article>
-
-        <!-- Seção 3: Diagramação Grande Reportagem (PDF) -->
-        <article class="editorial-card accent-yellow">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Diagramação Jornalística</span>
-              <a class="tag-pub" href="REPORTAGEM_ASSEDIO_TRABALHO.pdf" target="_blank" rel="noopener" style="text-decoration: none;">Abrir PDF ↗</a>
-            </div>
-            <h3 class="card-headline">Reportagem sobre Assédio | Diagramação</h3>
-            <div class="design-embed-box">
-              <iframe loading="lazy" src="REPORTAGEM_ASSEDIO_TRABALHO.pdf" title="Diagramação Reportagem Assédio"></iframe>
-            </div>
-          </div>
-        </article>
-
-        <!-- Seção 4: Carrossel de Campanhas de Comunicação Interna (Nomes exatos com fallback de extensão) -->
-        <article class="editorial-card accent-red">
-          <div>
-            <div class="meta-bar">
-              <span class="tag-editorial">Comunicação Interna</span>
-              <span class="tag-pub">Campanhas</span>
-            </div>
-            <h3 class="card-headline">Campanhas Institucionais</h3>
-
-            <div class="carousel-wrapper" id="campaignCarousel">
-              <button class="carousel-arrow carousel-prev" onclick="moveSlide(-1)" aria-label="Anterior">&#9664;</button>
-              <button class="carousel-arrow carousel-next" onclick="moveSlide(1)" aria-label="Próxima">&#9654;</button>
-
-              <div class="carousel-slide active">
-                <img data-base="Capa" alt="Capa" />
-                <div class="carousel-caption"><span>Capa</span><span>1 / 8</span></div>
-              </div>
-              <div class="carousel-slide">
-                <img data-base="agosto lilás" alt="Agosto Lilás" />
-                <div class="carousel-caption"><span>Agosto Lilás</span><span>2 / 8</span></div>
-              </div>
-              <div class="carousel-slide">
-                <img data-base="dia das mães" alt="Dia das Mães" />
-                <div class="carousel-caption"><span>Dia das Mães</span><span>3 / 8</span></div>
-              </div>
-              <div class="carousel-slide">
-                <img data-base="dia dos pais" alt="Dia dos Pais" />
-                <div class="carousel-caption"><span>Dia dos Pais</span><span>4 / 8</span></div>
-              </div>
-              <div class="carousel-slide">
-                <img data-base="setembro amarelo" alt="Setembro Amarelo" />
-                <div class="carousel-caption"><span>Setembro Amarelo</span><span>5 / 8</span></div>
-              </div>
-              <div class="carousel-slide">
-                <img data-base="outubro rosa" alt="Outubro Rosa" />
-                <div class="carousel-caption"><span>Outubro Rosa</span><span>6 / 8</span></div>
-              </div>
-              <div class="carousel-slide">
-                <img data-base="novembro azul" alt="Novembro Azul" />
-                <div class="carousel-caption"><span>Novembro Azul</span><span>7 / 8</span></div>
-              </div>
-              <div class="carousel-slide">
-                <img data-base="pessoa estagiaria" alt="Pessoa Estagiária" />
-                <div class="carousel-caption"><span>Pessoa Estagiária</span><span>8 / 8</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 6. FOTOGRAFIA (FLICKR EM LARGURA QUASE TOTAL) ==================== -->
-    <section id="fotografia" class="tab-section">
-      <div class="section-header" style="max-width: 1200px; margin: 0 auto 24px;">
-        <span class="shape-square"></span>
-        <h2 class="section-title">FOTOGRAFIA</h2>
-      </div>
-
-      <div class="flickr-full-stage">
-        <a data-flickr-embed="true" data-header="true" data-footer="true" href="https://www.flickr.com/photos/79431248@N08" title="Acervo Fotográfico Aline Assis">
-          <img src="https://live.staticflickr.com/2820/33441023963_eb46861e0d_h.jpg" width="1600" height="1200" alt="Acervo Fotográfico Aline Assis" />
-        </a>
-        <script async src="https://embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-      </div>
-    </section>
-
-    <!-- ==================== 7. PESQUISA (APENAS CHATBOT NANÃ) ==================== -->
-    <section id="pesquisa" class="tab-section">
-      <div class="section-header">
-        <span class="shape-triangle"></span>
-        <h2 class="section-title">PESQUISA</h2>
-      </div>
-
-      <div class="meta-bar">
-        <span class="tag-editorial">Chatbot Nanã</span>
-        <a class="tag-pub" href="https://blesqbl0m.github.io/chatbot-nana/" target="_blank" rel="noopener" style="text-decoration: none;">Abrir Plataforma ↗</a>
-      </div>
-      <h3 class="card-headline">Chatbot Nanã</h3>
-      <iframe class="research-frame" src="https://blesqbl0m.github.io/chatbot-nana/" title="Pesquisa sobre Chatbot Nanã" loading="lazy"></iframe>
-    </section>
-
-    <!-- ==================== 8. QUEM EU SOU ==================== -->
+    <!-- ==================== 2. QUEM EU SOU (SEM MASTHEAD, FOTO E TEXTO AMPLIADOS) ==================== -->
     <section id="sobre" class="tab-section">
       <div class="section-header">
         <span class="shape-circle"></span>
@@ -1117,13 +778,421 @@
           <p>
             Pesquisadora bolsista de Iniciação Científica (CNPq), investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
           </p>
-          <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <div style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;">
             <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn-bauhaus" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener">Currículo Lattes ↗</a>
             <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">Instagram ↗</a>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== 3. TEXTOS (CORES HARMONIZADAS EM ZIGUE-ZAGUE) ==================== -->
+    <section id="textos" class="tab-section">
+      <div class="section-header">
+        <span class="shape-circle"></span>
+        <h2 class="section-title">TEXTOS</h2>
+      </div>
+
+      <div class="grid-2">
+        <!-- Linha 1: Vermelho | Azul -->
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Reportagem</span>
+              <span class="tag-pub">Tramas e Trincas (Substack)</span>
+            </div>
+            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem" target="_blank" rel="noopener">
+              <img src="estacao-cultura.jpg" onerror="this.onerror=null;this.src='estacao-cultura.png';" alt="Trem Intercidades na Estação Cultura" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://tramasetrincas.substack.com/p/estacao-cultura-no-caminho-do-trem" target="_blank" rel="noopener">
+                Trem Intercidades na Estação Cultura: preservação ou apagamento?
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-blue">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Reportagem</span>
+              <span class="tag-pub">Tramas e Trincas (Substack)</span>
+            </div>
+            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/o-chao-de-terra-e-o-teto-de-vidro" target="_blank" rel="noopener">
+              <img id="osaciImg" data-candidates="osaci.jpg,osaci_3.jpg,osaci_2.jpg,osaci.png,osaci.jpeg" alt="O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil?" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://tramasetrincas.substack.com/p/o-chao-de-terra-e-o-teto-de-vidro" target="_blank" rel="noopener">
+                O chão de terra e o teto de vidro: Quem tem direito à maconha no Brasil?
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <!-- Linha 2: Amarelo | Vermelho -->
+        <article class="editorial-card accent-yellow">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Diversidade & Serviço Público</span>
+              <span class="tag-pub">EMDEC</span>
+            </div>
+            <a class="press-image-link" href="https://www.emdec.com.br/na-emdec-cr-lgbt-aborda-respeito-a-diversidade-no-atendimento-ao-publico/" target="_blank" rel="noopener">
+              <img src="image_a2a2f0.jpg" alt="Na Emdec, CR LGBT aborda respeito à diversidade no atendimento ao público" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://www.emdec.com.br/na-emdec-cr-lgbt-aborda-respeito-a-diversidade-no-atendimento-ao-publico/" target="_blank" rel="noopener">
+                Na Emdec, CR LGBT aborda respeito à diversidade no atendimento ao público
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Educação & Mobilidade</span>
+              <span class="tag-pub">EMDEC</span>
+            </div>
+            <a class="press-image-link" href="https://www.emdec.com.br/emdec-promove-atividades-sobre-educacao-no-transito/" target="_blank" rel="noopener">
+              <img src="image_a2a600.jpg" alt="Emdec promove atividades sobre educação no trânsito" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://www.emdec.com.br/emdec-promove-atividades-sobre-educacao-no-transito/" target="_blank" rel="noopener">
+                Emdec promove atividades sobre educação no trânsito
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <!-- Linha 3: Azul | Amarelo -->
+        <article class="editorial-card accent-blue">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Cobertura Cultural</span>
+              <span class="tag-pub">Portal Digitais</span>
+            </div>
+            <a class="press-image-link" href="https://digitais.net.br/2025/09/exposicao-mostra-a-imprensa-contra-a-ditadura-militar/" target="_blank" rel="noopener">
+              <img src="Museu-CAPA.jpg" alt="Exposição mostra a imprensa contra a ditadura militar" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://digitais.net.br/2025/09/exposicao-mostra-a-imprensa-contra-a-ditadura-militar/" target="_blank" rel="noopener">
+                Exposição mostra a imprensa contra a ditadura militar
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-yellow">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Artes & Memória</span>
+              <span class="tag-pub">Portal Digitais</span>
+            </div>
+            <a class="press-image-link" href="https://digitais.net.br/2025/10/exposicao-celebra-60-anos-do-macc-e-unicamp/" target="_blank" rel="noopener">
+              <img src="Exposicao-MACC-CAPA.jpg" alt="Exposição celebra 60 anos do MACC e Unicamp" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://digitais.net.br/2025/10/exposicao-celebra-60-anos-do-macc-e-unicamp/" target="_blank" rel="noopener">
+                Exposição celebra 60 anos do MACC e Unicamp
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <!-- Linha 4: Vermelho | Azul -->
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Texto de Opinião</span>
+              <span class="tag-pub">Tramas e Trincas (Substack)</span>
+            </div>
+            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/o-preco-humano-do-progresso-em-jaguariuna" target="_blank" rel="noopener">
+              <img src="jaguariuna.jpg" onerror="this.onerror=null;this.src='jaguariuna.png';" alt="O preço humano do progresso em Jaguariúna" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://tramasetrincas.substack.com/p/o-preco-humano-do-progresso-em-jaguariuna" target="_blank" rel="noopener">
+                O preço humano do progresso em Jaguariúna
+              </a>
+            </h3>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-blue">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Ensaio</span>
+              <span class="tag-pub">Tramas e Trincas (Substack)</span>
+            </div>
+            <a class="press-image-link" href="https://tramasetrincas.substack.com/p/entre-estados-memoria-e-po-de-aco" target="_blank" rel="noopener">
+              <img src="volta-redonda.jpg" alt="Entre Estados: Memória e Pó de Aço" />
+            </a>
+            <h3 class="card-headline">
+              <a href="https://tramasetrincas.substack.com/p/entre-estados-memoria-e-po-de-aco" target="_blank" rel="noopener">
+                Entre Estados: Memória e Pó de Aço
+              </a>
+            </h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ÁUDIO ==================== -->
+    <section id="audio" class="tab-section">
+      <div class="section-header">
+        <span class="shape-triangle"></span>
+        <h2 class="section-title">ÁUDIO</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="editorial-card accent-yellow">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Radiojornalismo</span>
+              <span class="tag-pub">SoundCloud</span>
+            </div>
+            <h3 class="card-headline">GIRO RMC</h3>
+            <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2454064812%3Fsecret_token%3Ds-1JzjbJppG0d&color=%23d92b2b&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+          </div>
+          <p class="card-role">Reportagem • Produção • Pós-Produção</p>
+        </article>
+
+        <article class="editorial-card accent-blue">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Podcast Autoral</span>
+              <span class="tag-pub">Substack</span>
+            </div>
+            <h3 class="card-headline">Tramas & Trincas | Ep. 01 | A Primeira Fresta</h3>
+            <div class="substack-post-embed">
+              <p lang="pt">Tramas & Trincas | Ep. 01 | A Primeira Fresta por Blesq</p>
+              <p>Sobre aquilo que parte sem nunca ter chego</p>
+              <a data-post-link href="https://tramasetrincas.substack.com/p/tramas-and-trincas-ep-01-a-primeira">Ler no Substack</a>
+            </div>
+          </div>
+          <p class="card-role">Roteiro • Locução • Edição Sonora</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. VÍDEOS (DOCUMENTÁRIOS NO TOPO) ==================== -->
+    <section id="videos" class="tab-section">
+      <div class="section-header">
+        <span class="shape-square"></span>
+        <h2 class="section-title">VÍDEOS</h2>
+      </div>
+
+      <div class="grid-2">
+        <!-- Linha 1: Os dois documentários no topo -->
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/79uCv6CqmcA?si=OrX9CfoQlGQ8YNqA" title="Documentário Entre Milagres e Memórias" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">Documentário Entre Milagres e Memórias</h3>
+            <p class="card-role">Roteiro, Imagens, Produção e Entrevistas</p>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-blue">
+          <div>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/xRLZCbBVy-E?si=m0OrUZY6JlHS44Mb" title="MARI YA DI'TÁ - Minha Terra" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">MARI YA DI'TÁ - Minha Terra</h3>
+            <p class="card-role">Roteiro, Entrevistas e Edição</p>
+          </div>
+        </article>
+
+        <!-- Linha 2: Varal Cultural e Dica de Leitura -->
+        <article class="editorial-card accent-yellow">
+          <div>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/PBdln3JEp70?si=fnFUy_pYoYzqeNmY" title="Varal Cultural" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">Varal Cultural</h3>
+            <p class="card-role">Apresentação e Pós-Produção</p>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/5_po_ugnV8Q?si=nRpEGy-b3LPsLpti" title="Dica de leitura - Depois do Baile Verde" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <h3 class="card-headline">Dica de leitura - Depois do Baile Verde</h3>
+            <p class="card-role">Roteiro, Entrevista, Imagem e Produção</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6. DESIGN (CORES HARMONIZADAS) ==================== -->
+    <section id="design" class="tab-section">
+      <div class="section-header">
+        <span class="shape-circle"></span>
+        <h2 class="section-title">DESIGN</h2>
+      </div>
+
+      <div class="grid-2">
+        <!-- Linha 1: Vermelho | Azul -->
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Cartilha Editorial</span>
+              <span class="tag-pub">Canva</span>
+            </div>
+            <h3 class="card-headline">Cartilha sobre Media Training</h3>
+            <div class="design-embed-box">
+              <iframe loading="lazy" src="https://www.canva.com/design/DAHK5280dTg/eChzyxfSdONV2APxIOSV4Q/view?embed" allowfullscreen></iframe>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-blue">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Folder Informativo</span>
+              <span class="tag-pub">Canva</span>
+            </div>
+            <h3 class="card-headline">Folder sobre Redução de Danos</h3>
+            <div class="design-embed-box">
+              <iframe loading="lazy" src="https://www.canva.com/design/DAHLnVVYOVM/UsQjw2TBoakWx6Oa-CnEGw/view?embed" allowfullscreen></iframe>
+            </div>
+          </div>
+        </article>
+
+        <!-- Linha 2: Amarelo | Vermelho -->
+        <article class="editorial-card accent-yellow">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Diagramação Jornalística</span>
+              <a class="tag-pub" href="REPORTAGEM_ASSEDIO_TRABALHO.pdf" target="_blank" rel="noopener" style="text-decoration: none;">Abrir PDF ↗</a>
+            </div>
+            <h3 class="card-headline">Reportagem sobre Assédio | Diagramação</h3>
+            <div class="design-embed-box">
+              <iframe loading="lazy" src="REPORTAGEM_ASSEDIO_TRABALHO.pdf" title="Diagramação Reportagem Assédio"></iframe>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card accent-red">
+          <div>
+            <div class="meta-bar">
+              <span class="tag-editorial">Comunicação Interna</span>
+              <span class="tag-pub">Campanhas</span>
+            </div>
+            <h3 class="card-headline">Campanhas Institucionais</h3>
+
+            <div class="carousel-wrapper" id="campaignCarousel">
+              <button class="carousel-arrow carousel-prev" onclick="moveSlide(-1)" aria-label="Anterior">&#9664;</button>
+              <button class="carousel-arrow carousel-next" onclick="moveSlide(1)" aria-label="Próxima">&#9654;</button>
+
+              <div class="carousel-slide active">
+                <img data-base="Capa" alt="Dia das Mães" />
+                <div class="carousel-caption"><span>DIA DAS MÃES</span><span>1 / 7</span></div>
+              </div>
+              <div class="carousel-slide">
+                <img data-base="agosto lilás" alt="Agosto Lilás" />
+                <div class="carousel-caption"><span>Agosto Lilás</span><span>2 / 7</span></div>
+              </div>
+              <div class="carousel-slide">
+                <img data-base="dia dos pais" alt="Dia dos Pais" />
+                <div class="carousel-caption"><span>Dia dos Pais</span><span>3 / 7</span></div>
+              </div>
+              <div class="carousel-slide">
+                <img data-base="setembro amarelo" alt="Setembro Amarelo" />
+                <div class="carousel-caption"><span>Setembro Amarelo</span><span>4 / 7</span></div>
+              </div>
+              <div class="carousel-slide">
+                <img data-base="outubro rosa" alt="Outubro Rosa" />
+                <div class="carousel-caption"><span>Outubro Rosa</span><span>5 / 7</span></div>
+              </div>
+              <div class="carousel-slide">
+                <img data-base="novembro azul" alt="Novembro Azul" />
+                <div class="carousel-caption"><span>Novembro Azul</span><span>6 / 7</span></div>
+              </div>
+              <div class="carousel-slide">
+                <img data-base="pessoa estagiaria" alt="Pessoa Estagiária" />
+                <div class="carousel-caption"><span>Pessoa Estagiária</span><span>7 / 7</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 7. FOTOGRAFIA (MOSAICO COM AS 15 FOTOS DO FLICKR) ==================== -->
+    <section id="fotografia" class="tab-section">
+      <div class="section-header" style="max-width: 1200px; margin: 0 auto 24px;">
+        <span class="shape-square"></span>
+        <h2 class="section-title">FOTOGRAFIA</h2>
+      </div>
+
+      <div class="flickr-mosaic-frame" id="flickrStage">
+        <div class="flickr-mosaic-grid">
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/33867245140/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/2847/33867245140_a774577d59_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/32829123003/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/3851/32829123003_478c5e4e08_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/33486433482/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/2937/33486433482_2dcda1a9f3_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/32829115983/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/2834/32829115983_a68d913628_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/30942794774/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/566/30942794774_5e8006d850_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/28180200460/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/8726/28180200460_e49b156e52_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/27845393261/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/7317/27845393261_44c6d68c62_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/26180500483/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/7154/26180500483_4d9cb6633d_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/25257731132/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1523/25257731132_14820f3700_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/26690684262/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1470/26690684262_648333fd97_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/25080397220/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1621/25080397220_d94cf8f8e6_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/24695292645/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1552/24695292645_192779d8ed_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/24577533132/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1717/24577533132_aa994de77f_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/23572294466/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/5701/23572294466_f79cd38be7_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+          <div class="flickr-cell">
+            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/22970177644/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/5737/22970177644_979684e33e_b.jpg" width="1024" height="768" alt="Sem título"/></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PESQUISA ==================== -->
+    <section id="pesquisa" class="tab-section">
+      <div class="section-header">
+        <span class="shape-triangle"></span>
+        <h2 class="section-title">PESQUISA</h2>
+      </div>
+
+      <div class="meta-bar">
+        <span class="tag-editorial">Chatbot Nanã</span>
+        <a class="tag-pub" href="https://blesqbl0m.github.io/chatbot-nana/" target="_blank" rel="noopener" style="text-decoration: none;">Abrir Plataforma ↗</a>
+      </div>
+      <h3 class="card-headline">Chatbot Nanã</h3>
+      <iframe class="research-frame" src="https://blesqbl0m.github.io/chatbot-nana/" title="Pesquisa sobre Chatbot Nanã" loading="lazy"></iframe>
     </section>
 
   </main>
@@ -1134,6 +1203,17 @@
 
   <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
   <script>
+    function loadFlickrScript() {
+      const oldScript = document.getElementById('flickr-embed-js');
+      if (oldScript) oldScript.remove();
+      const s = document.createElement('script');
+      s.id = 'flickr-embed-js';
+      s.async = true;
+      s.src = 'https://embedr.flickr.com/assets/client-code.js';
+      s.charset = 'utf-8';
+      document.body.appendChild(s);
+    }
+
     function openTab(tabId, btnElement) {
       document.querySelectorAll('.tab-section').forEach(section => {
         section.classList.remove('active');
@@ -1146,9 +1226,18 @@
         btnElement.classList.add('active');
       }
 
+      // Oculta o cabeçalho principal apenas na aba QUEM EU SOU
+      const masthead = document.getElementById('siteMasthead');
+      if (tabId === 'sobre') {
+        masthead.classList.add('hidden-masthead');
+      } else {
+        masthead.classList.remove('hidden-masthead');
+      }
+
       const mainContainer = document.getElementById('mainContainer');
       if (tabId === 'fotografia') {
         mainContainer.className = 'container-wide';
+        setTimeout(loadFlickrScript, 80);
       } else {
         mainContainer.className = 'container';
       }
@@ -1160,18 +1249,30 @@
       const buttons = document.querySelectorAll('.nav-btn');
       const map = {
         inicio: 0,
-        textos: 1,
-        audio: 2,
-        videos: 3,
-        design: 4,
-        fotografia: 5,
-        pesquisa: 6,
-        sobre: 7
+        sobre: 1,
+        textos: 2,
+        audio: 3,
+        videos: 4,
+        design: 5,
+        fotografia: 6,
+        pesquisa: 7
       };
       openTab(tabId, buttons[map[tabId]]);
     }
 
-    // Carregamento inteligente de imagens do carrossel (testa .jpg, .png, .jpeg e sem extensão)
+    // Fallback automático para a foto osaci (testa variações de nome/extensão no GitHub)
+    const osaciEl = document.getElementById('osaciImg');
+    if (osaciEl) {
+      const list = osaciEl.getAttribute('data-candidates').split(',');
+      let i = 0;
+      function tryOsaci() {
+        if (i < list.length) osaciEl.src = list[i++];
+      }
+      osaciEl.onerror = tryOsaci;
+      tryOsaci();
+    }
+
+    // Carregamento inteligente de imagens do carrossel
     document.querySelectorAll('#campaignCarousel img[data-base]').forEach(img => {
       const base = encodeURIComponent(img.getAttribute('data-base'));
       const candidates = [`${base}.jpg`, `${base}.png`, `${base}.jpeg`, `${base}.JPG`, `${base}`];
