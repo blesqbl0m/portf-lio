@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aline Assis | Portfólio Jornalístico & Multimídia</title>
+  <title>Aline Assis | Portfólio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ==================== BARRA SUPERIOR (DESKTOP + MOBILE) ==================== */
+    /* ==================== BARRA SUPERIOR (OCULTA NA HOME, VISÍVEL NAS ABAS INTERNAS) ==================== */
     .topbar {
       position: sticky;
       top: 0;
@@ -45,6 +45,10 @@
       background-color: var(--surface);
       border-bottom: 4px solid var(--ink);
       padding: 0 24px;
+    }
+
+    .topbar.hidden-on-home {
+      display: none;
     }
 
     .topbar-inner {
@@ -58,7 +62,6 @@
       padding: 12px 0;
     }
 
-    /* Botão hambúrguer oculto no desktop */
     .mobile-menu-toggle {
       display: none;
       background: var(--ink);
@@ -114,11 +117,20 @@
     .nav-btn[data-color="blue"].active { background-color: var(--bauhaus-blue); color: #fff; }
     .nav-btn[data-color="yellow"].active { background-color: var(--bauhaus-yellow); color: var(--ink); }
 
-    /* REDES SOCIAIS DIREITA */
+    /* REDES SOCIAIS (BARRA SUPERIOR E RODAPÉ CENTRALIZADO DA HOME) */
     .social-links {
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .home-social-footer {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .social-link {
@@ -129,12 +141,18 @@
       background: var(--surface);
       text-decoration: none;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 5px 9px;
+      padding: 6px 11px;
       border: 2px solid var(--ink);
       transition: all 0.15s ease;
+    }
+
+    .home-social-footer .social-link {
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      box-shadow: 4px 4px 0px var(--ink);
     }
 
     .social-link:hover {
@@ -154,7 +172,7 @@
     .masthead {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 28px 24px 22px;
+      padding: 36px 24px 24px;
       border-bottom: 4px solid var(--ink);
       display: flex;
       flex-direction: column;
@@ -206,9 +224,9 @@
     }
 
     .container-wide {
-      max-width: 96vw;
+      max-width: 100%;
       margin: 0 auto;
-      padding: 36px 2vw 72px;
+      padding: 28px 24px 64px;
     }
 
     .tab-section {
@@ -281,11 +299,11 @@
 
     .home-tile {
       background: var(--surface);
-      padding: 36px 28px;
+      padding: 34px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 250px;
+      min-height: 230px;
       cursor: pointer;
       transition: background-color 0.15s ease;
       text-align: left;
@@ -311,12 +329,12 @@
     .tile-title {
       font-family: var(--font-impact);
       font-weight: 400;
-      font-size: 2.1rem;
+      font-size: 2.05rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       line-height: 1.15;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .tile-sub {
@@ -578,26 +596,14 @@
       margin-bottom: 48px;
     }
 
-    /* FOTOGRAFIA — MOSAICO FLICKR */
-    .flickr-mosaic-frame {
+    /* FOTOGRAFIA — PLAYER ÚNICO FLICKR EM CARROSSEL PÁGINA INTEIRA */
+    .flickr-fullpage-stage {
       width: 100%;
+      height: 78vh;
+      min-height: 520px;
       border: 4px solid var(--ink);
-      background: #ffffff;
-      padding: 6px;
-      box-shadow: 10px 10px 0px var(--bauhaus-blue);
-    }
-
-    .flickr-mosaic-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      width: 100%;
-    }
-
-    .flickr-cell {
-      width: 100%;
-      aspect-ratio: 4 / 3;
       background: #141414;
+      box-shadow: 10px 10px 0px var(--bauhaus-blue);
       overflow: hidden;
       position: relative;
       display: flex;
@@ -605,12 +611,15 @@
       justify-content: center;
     }
 
-    .flickr-cell iframe,
-    .flickr-cell img {
+    .flickr-fullpage-stage iframe,
+    .flickr-fullpage-stage > a,
+    .flickr-fullpage-stage img {
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover;
-      border: none;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain;
+      border: none !important;
       display: block;
     }
 
@@ -676,6 +685,14 @@
       text-align: justify;
     }
 
+    .bio-social-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
     .footer {
       border-top: 4px solid var(--ink);
       background: var(--surface);
@@ -697,7 +714,6 @@
         gap: 8px;
       }
 
-      /* Exibe botão de menu compacto e mantém redes alinhadas */
       .mobile-menu-toggle {
         display: inline-flex;
       }
@@ -712,12 +728,21 @@
         gap: 4px;
       }
 
+      .home-social-footer {
+        margin-top: 28px;
+        gap: 8px;
+      }
+
+      .home-social-footer .social-link {
+        font-size: 0.72rem;
+        padding: 7px 10px;
+      }
+
       .social-link svg {
         width: 13px;
         height: 13px;
       }
 
-      /* Menu recolhido por padrão no mobile; abre em grade limpa ao clicar */
       .topbar nav {
         width: 100%;
         order: 3;
@@ -744,9 +769,8 @@
         font-size: 0.9rem;
       }
 
-      /* Masthead ajustado para não quebrar palavras no celular */
       .masthead {
-        padding: 20px 14px 18px;
+        padding: 24px 14px 18px;
       }
 
       .masthead-title {
@@ -765,7 +789,7 @@
 
       .container-wide {
         max-width: 100%;
-        padding: 24px 12px 56px;
+        padding: 20px 12px 48px;
       }
 
       .section-header {
@@ -776,26 +800,24 @@
         font-size: 1.75rem;
       }
 
-      /* Blocos da Página Inicial mais compactos no mobile */
       .bauhaus-home-grid {
         grid-template-columns: 1fr;
       }
 
       .home-tile {
-        min-height: 145px;
-        padding: 22px 20px;
+        min-height: 135px;
+        padding: 20px 20px;
       }
 
       .tile-number {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
 
       .tile-title {
-        font-size: 1.75rem;
+        font-size: 1.7rem;
         margin-bottom: 6px;
       }
 
-      /* Grids de 1 coluna no mobile com sombra proporcional */
       .grid-2 {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -817,7 +839,6 @@
         height: 210px;
       }
 
-      /* Design, Pesquisa e Carrosséis no celular */
       .design-embed-box,
       .carousel-wrapper {
         height: 360px;
@@ -843,12 +864,12 @@
         margin-bottom: 36px;
       }
 
-      /* Fotografia 1 coluna no mobile */
-      .flickr-mosaic-grid {
-        grid-template-columns: 1fr;
+      .flickr-fullpage-stage {
+        height: 65vh;
+        min-height: 360px;
+        box-shadow: 6px 6px 0px var(--bauhaus-blue);
       }
 
-      /* Quem eu sou no mobile */
       .bio-grid {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -862,20 +883,25 @@
 
       .bio-text h2 {
         font-size: 2.2rem;
+        text-align: center;
       }
 
       .bio-text p {
         font-size: 1.08rem;
         text-align: left;
       }
+
+      .bio-social-actions {
+        justify-content: center;
+        gap: 10px;
+      }
     }
 
-    /* Telas muito estreitas (<= 380px): oculta texto dos botões sociais e deixa só os ícones */
     @media (max-width: 380px) {
-      .social-link span {
+      .topbar .social-link span {
         display: none;
       }
-      .social-link {
+      .topbar .social-link {
         padding: 6px 8px;
       }
     }
@@ -883,8 +909,8 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR DE NAVEGAÇÃO (COM MENU RETRÁTIL NO MOBILE) -->
-  <header class="topbar">
+  <!-- BARRA SUPERIOR DE NAVEGAÇÃO (OCULTA NA PÁGINA INICIAL) -->
+  <header class="topbar hidden-on-home" id="siteTopbar">
     <div class="topbar-inner">
       <button class="mobile-menu-toggle" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Abrir Menu">
         <span>&#9776; MENU</span>
@@ -903,7 +929,7 @@
         </ul>
       </nav>
 
-      <!-- REDES DE CONTATO À DIREITA -->
+      <!-- REDES DE CONTATO À DIREITA NAS ABAS INTERNAS -->
       <div class="social-links">
         <a class="social-link" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener noreferrer" title="Instagram">
           <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -921,7 +947,7 @@
     </div>
   </header>
 
-  <!-- CABEÇALHO EDITORIAL LIMPO (OCULTADO AUTOMATICAMENTE NA ABA QUEM EU SOU) -->
+  <!-- CABEÇALHO EDITORIAL LIMPO (VISÍVEL NA HOME E NAS ABAS DE MÍDIA; OCULTO EM QUEM EU SOU) -->
   <div class="masthead" id="siteMasthead">
     <span class="masthead-city">CAMPINAS / SP</span>
     <h1 class="masthead-title">ALINE ASSIS</h1>
@@ -930,7 +956,7 @@
 
   <main class="container" id="mainContainer">
 
-    <!-- ==================== 1. PÁGINA INICIAL ==================== -->
+    <!-- ==================== 1. PÁGINA INICIAL (SEM FAIXA SUPERIOR, REDES CENTRALIZADAS EMBAIXO) ==================== -->
     <section id="inicio" class="tab-section active">
       <div class="bauhaus-home-grid">
         <button class="home-tile tile-red" onclick="openTabByName('textos')">
@@ -981,6 +1007,25 @@
           </div>
         </button>
       </div>
+
+      <!-- REDES SOCIAIS E PERFIL CENTRALIZADOS NO CANTO INFERIOR DA HOME -->
+      <div class="home-social-footer">
+        <button class="social-link" style="cursor: pointer;" onclick="openTabByName('sobre')">
+          <span>Quem Eu Sou</span>
+        </button>
+        <a class="social-link" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="social-link" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener noreferrer" title="Currículo Lattes">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          <span>Lattes</span>
+        </a>
+      </div>
     </section>
 
     <!-- ==================== 2. QUEM EU SOU ==================== -->
@@ -1003,7 +1048,7 @@
           <p>
             Pesquisadora bolsista de Iniciação Científica (CNPq), investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
           </p>
-          <div style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;">
+          <div class="bio-social-actions">
             <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn-bauhaus" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener">Currículo Lattes ↗</a>
             <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">Instagram ↗</a>
@@ -1196,7 +1241,7 @@
       </div>
     </section>
 
-    <!-- ==================== 5. VÍDEOS (DOCUMENTÁRIOS NO TOPO) ==================== -->
+    <!-- ==================== 5. VÍDEOS ==================== -->
     <section id="videos" class="tab-section">
       <div class="section-header">
         <span class="shape-square"></span>
@@ -1339,61 +1384,17 @@
       </div>
     </section>
 
-    <!-- ==================== 7. FOTOGRAFIA ==================== -->
+    <!-- ==================== 7. FOTOGRAFIA (APENAS UM EMBED FLICKR EM CARROSSEL PÁGINA INTEIRA) ==================== -->
     <section id="fotografia" class="tab-section">
       <div class="section-header" style="max-width: 1200px; margin: 0 auto 24px;">
         <span class="shape-square"></span>
         <h2 class="section-title">FOTOGRAFIA</h2>
       </div>
 
-      <div class="flickr-mosaic-frame" id="flickrStage">
-        <div class="flickr-mosaic-grid">
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/33867245140/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/2847/33867245140_a774577d59_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/32829123003/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/3851/32829123003_478c5e4e08_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/33486433482/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/2937/33486433482_2dcda1a9f3_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/32829115983/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/2834/32829115983_a68d913628_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/30942794774/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/566/30942794774_5e8006d850_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/28180200460/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/8726/28180200460_e49b156e52_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/27845393261/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/7317/27845393261_44c6d68c62_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/26180500483/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/7154/26180500483_4d9cb6633d_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/25257731132/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1523/25257731132_14820f3700_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/26690684262/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1470/26690684262_648333fd97_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/25080397220/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1621/25080397220_d94cf8f8e6_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/24695292645/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1552/24695292645_192779d8ed_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/24577533132/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/1717/24577533132_aa994de77f_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/23572294466/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/5701/23572294466_f79cd38be7_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-          <div class="flickr-cell">
-            <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/22970177644/in/dateposted/" title="Sem título"><img src="https://live.staticflickr.com/5737/22970177644_979684e33e_b.jpg" width="1024" height="768" alt="Sem título"/></a>
-          </div>
-        </div>
+      <div class="flickr-fullpage-stage" id="flickrStage">
+        <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/33867245140/in/dateposted/" title="Acervo Fotográfico — Aline Assis">
+          <img src="https://live.staticflickr.com/2847/33867245140_a774577d59_b.jpg" width="1024" height="768" alt="Acervo Fotográfico — Aline Assis" />
+        </a>
       </div>
     </section>
 
@@ -1527,6 +1528,15 @@
 
       closeMobileMenu();
 
+      // Mostra a barra de navegação apenas quando estiver fora da Página Inicial
+      const topbar = document.getElementById('siteTopbar');
+      if (tabId === 'inicio') {
+        topbar.classList.add('hidden-on-home');
+      } else {
+        topbar.classList.remove('hidden-on-home');
+      }
+
+      // Oculta o cabeçalho principal apenas em Quem Eu Sou
       const masthead = document.getElementById('siteMasthead');
       if (tabId === 'sobre') {
         masthead.classList.add('hidden-masthead');
