@@ -260,16 +260,12 @@
 
     .tab-section {
       display: none;
-      animation: fadeIn 0.2s ease;
     }
 
     .tab-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
 
     /* CABEÇALHO DE SEÇÃO COM FORMA BAUHAUS */
@@ -940,20 +936,20 @@
   <!-- BARRA SUPERIOR DE NAVEGAÇÃO (OCULTA NA PÁGINA INICIAL) -->
   <header class="topbar hidden-on-home" id="siteTopbar">
     <div class="topbar-inner">
-      <button class="mobile-menu-toggle" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Abrir Menu">
+      <button class="mobile-menu-toggle" id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Abrir Menu">
         <span>&#9776; MENU</span>
       </button>
 
       <nav aria-label="Navegação Principal">
         <ul class="nav-tabs" id="navTabsList">
-          <li><button class="nav-btn active" data-color="black" onclick="openTab('inicio', this)">PÁGINA INICIAL</button></li>
-          <li><button class="nav-btn" data-color="black" onclick="openTab('sobre', this)">QUEM EU SOU</button></li>
-          <li><button class="nav-btn" data-color="red" onclick="openTab('texto', this)">TEXTO</button></li>
-          <li><button class="nav-btn" data-color="yellow" onclick="openTab('audio', this)">ÁUDIO</button></li>
-          <li><button class="nav-btn" data-color="blue" onclick="openTab('video', this)">VÍDEO</button></li>
-          <li><button class="nav-btn" data-color="red" onclick="openTab('design', this)">DESIGN</button></li>
-          <li><button class="nav-btn" data-color="blue" onclick="openTab('fotografia', this)">FOTOGRAFIA</button></li>
-          <li><button class="nav-btn" data-color="yellow" onclick="openTab('pesquisa', this)">PESQUISA</button></li>
+          <li><button type="button" class="nav-btn active" data-tab="inicio" data-color="black" onclick="openTab('inicio', this)">PÁGINA INICIAL</button></li>
+          <li><button type="button" class="nav-btn" data-tab="sobre" data-color="black" onclick="openTab('sobre', this)">QUEM EU SOU</button></li>
+          <li><button type="button" class="nav-btn" data-tab="textos" data-color="red" onclick="openTab('textos', this)">TEXTOS</button></li>
+          <li><button type="button" class="nav-btn" data-tab="audio" data-color="yellow" onclick="openTab('audio', this)">ÁUDIO</button></li>
+          <li><button type="button" class="nav-btn" data-tab="videos" data-color="blue" onclick="openTab('videos', this)">VÍDEOS</button></li>
+          <li><button type="button" class="nav-btn" data-tab="design" data-color="red" onclick="openTab('design', this)">DESIGN</button></li>
+          <li><button type="button" class="nav-btn" data-tab="fotografia" data-color="blue" onclick="openTab('fotografia', this)">FOTOGRAFIA</button></li>
+          <li><button type="button" class="nav-btn" data-tab="pesquisa" data-color="yellow" onclick="openTab('pesquisa', this)">PESQUISA</button></li>
         </ul>
       </nav>
 
@@ -980,7 +976,7 @@
     <span class="masthead-city">CAMPINAS / SP</span>
     <h1 class="masthead-title">ALINE ASSIS</h1>
     <p class="masthead-areas">JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA</p>
-    <button class="masthead-bio-btn" id="mastheadBioBtn" onclick="openTabByName('sobre')">Quem Eu Sou</button>
+    <button type="button" class="masthead-bio-btn" id="mastheadBioBtn" onclick="openTabByName('sobre')">Quem Eu Sou</button>
   </div>
 
   <main class="container" id="mainContainer">
@@ -988,32 +984,32 @@
     <!-- ==================== 1. PÁGINA INICIAL ==================== -->
     <section id="inicio" class="tab-section active">
       <div class="bauhaus-home-grid">
-        <button class="home-tile tile-red" onclick="openTabByName('textos')">
+        <button type="button" class="home-tile tile-red" onclick="openTabByName('textos')">
           <h2 class="tile-title">TEXTOS</h2>
           <p class="tile-sub">Reportagens, Ensaios & Opinião</p>
         </button>
 
-        <button class="home-tile tile-yellow" onclick="openTabByName('audio')">
+        <button type="button" class="home-tile tile-yellow" onclick="openTabByName('audio')">
           <h2 class="tile-title">ÁUDIO</h2>
           <p class="tile-sub">Radiojornalismo & Podcast</p>
         </button>
 
-        <button class="home-tile tile-blue" onclick="openTabByName('videos')">
+        <button type="button" class="home-tile tile-blue" onclick="openTabByName('videos')">
           <h2 class="tile-title">VÍDEOS</h2>
           <p class="tile-sub">Documentários & Roteiro</p>
         </button>
 
-        <button class="home-tile tile-blue" onclick="openTabByName('design')">
+        <button type="button" class="home-tile tile-blue" onclick="openTabByName('design')">
           <h2 class="tile-title">DESIGN</h2>
           <p class="tile-sub">Diagramação, Cartilhas & Campanhas</p>
         </button>
 
-        <button class="home-tile tile-red" onclick="openTabByName('fotografia')">
+        <button type="button" class="home-tile tile-red" onclick="openTabByName('fotografia')">
           <h2 class="tile-title">FOTOGRAFIA</h2>
           <p class="tile-sub">Acervo Documental & Urbano</p>
         </button>
 
-        <button class="home-tile tile-yellow" onclick="openTabByName('pesquisa')">
+        <button type="button" class="home-tile tile-yellow" onclick="openTabByName('pesquisa')">
           <h2 class="tile-title">PESQUISA</h2>
           <p class="tile-sub">Chatbot Nanã & Certificados</p>
         </button>
@@ -1051,7 +1047,7 @@
         <div class="bio-text">
           <h2>ALINE ASSIS</h2>
           <p>
-            Cientista Social formada pela Pontifícia Universidade Católica de Campinas (PUC-Campinas) e graduanda em Jornalismo pela mesma instituição, com atuação transversal em reportagem investigativa, produção audiovisual, design editorial, assessoria de imprensa e comunicação interna.
+            Cientista Social formada pela Pontifícia Universidade Católica de Campinas (PUC-Campinas) e graduanda em Jornalismo pela mesma instituição, com atuação transversal em reportagem investigativa, produção audiovisual, design editorial e comunicação interna.
           </p>
           <p>
             Pesquisadora bolsista de Iniciação Científica (CNPq), investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
@@ -1355,8 +1351,8 @@
             <h3 class="card-headline">Campanhas Institucionais</h3>
 
             <div class="carousel-wrapper" id="campaignCarousel">
-              <button class="carousel-arrow carousel-prev" onclick="moveCampaignSlide(-1)" aria-label="Anterior">&#9664;</button>
-              <button class="carousel-arrow carousel-next" onclick="moveCampaignSlide(1)" aria-label="Próxima">&#9654;</button>
+              <button type="button" class="carousel-arrow carousel-prev" onclick="moveCampaignSlide(-1)" aria-label="Anterior">&#9664;</button>
+              <button type="button" class="carousel-arrow carousel-next" onclick="moveCampaignSlide(1)" aria-label="Próxima">&#9654;</button>
 
               <div class="carousel-slide active">
                 <img data-base="Capa" alt="Dia das Mães" />
@@ -1429,8 +1425,8 @@
 
       <article class="editorial-card accent-blue">
         <div class="cert-carousel-wrapper" id="certCarousel">
-          <button class="carousel-arrow carousel-prev" onclick="moveCertSlide(-1)" aria-label="Certificado Anterior">&#9664;</button>
-          <button class="carousel-arrow carousel-next" onclick="moveCertSlide(1)" aria-label="Próximo Certificado">&#9654;</button>
+          <button type="button" class="carousel-arrow carousel-prev" onclick="moveCertSlide(-1)" aria-label="Certificado Anterior">&#9664;</button>
+          <button type="button" class="carousel-arrow carousel-next" onclick="moveCertSlide(1)" aria-label="Próximo Certificado">&#9654;</button>
 
           <div class="carousel-slide active">
             <img src="certificado-projeto-2025.png" alt="XXX Encontro de Iniciação Científica PUC-Campinas (2025)" />
@@ -1523,13 +1519,28 @@
     }
 
     function openTab(tabId, btnElement) {
+      // Normaliza aliases caso algum link antigo passe singular
+      const aliases = { texto: 'textos', video: 'videos' };
+      const resolvedId = aliases[tabId] || tabId;
+
+      const targetSection = document.getElementById(resolvedId);
+      if (!targetSection) return;
+
       document.querySelectorAll('.tab-section').forEach(section => {
         section.classList.remove('active');
+        section.style.display = 'none';
       });
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('active');
+        if (btn.getAttribute('data-tab') === resolvedId) {
+          btn.classList.add('active');
+        }
       });
-      document.getElementById(tabId).classList.add('active');
+
+      targetSection.classList.add('active');
+      targetSection.style.display = 'block';
+
       if (btnElement) {
         btnElement.classList.add('active');
       }
@@ -1540,7 +1551,7 @@
       const topbar = document.getElementById('siteTopbar');
       const footer = document.getElementById('siteFooter');
       const mastheadBioBtn = document.getElementById('mastheadBioBtn');
-      if (tabId === 'inicio') {
+      if (resolvedId === 'inicio') {
         topbar.classList.add('hidden-on-home');
         footer.classList.add('hidden-on-home');
         mastheadBioBtn.classList.remove('hidden-on-inner');
@@ -1552,14 +1563,14 @@
 
       // Oculta o cabeçalho principal apenas em Quem Eu Sou
       const masthead = document.getElementById('siteMasthead');
-      if (tabId === 'sobre') {
+      if (resolvedId === 'sobre') {
         masthead.classList.add('hidden-masthead');
       } else {
         masthead.classList.remove('hidden-masthead');
       }
 
       const mainContainer = document.getElementById('mainContainer');
-      if (tabId === 'fotografia') {
+      if (resolvedId === 'fotografia') {
         mainContainer.className = 'container-wide';
         setTimeout(loadFlickrScript, 80);
       } else {
@@ -1570,18 +1581,10 @@
     }
 
     function openTabByName(tabId) {
-      const buttons = document.querySelectorAll('.nav-btn');
-      const map = {
-        inicio: 0,
-        sobre: 1,
-        textos: 2,
-        audio: 3,
-        videos: 4,
-        design: 5,
-        fotografia: 6,
-        pesquisa: 7
-      };
-      openTab(tabId, buttons[map[tabId]]);
+      const aliases = { texto: 'textos', video: 'videos' };
+      const resolvedId = aliases[tabId] || tabId;
+      const matchingBtn = document.querySelector(`.nav-btn[data-tab="${resolvedId}"]`);
+      openTab(resolvedId, matchingBtn);
     }
 
     // Fallback automático para a foto osaci
