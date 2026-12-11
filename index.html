@@ -39,7 +39,7 @@
     }
 
     body.player-expanded {
-      padding-bottom: 225px;
+      padding-bottom: 235px;
     }
 
     /* ==================== BARRA SUPERIOR (OCULTA NA HOME, VISÍVEL NAS ABAS INTERNAS) ==================== */
@@ -666,7 +666,9 @@
 
     /* BOTÃO BAUHAUS */
     .btn-bauhaus {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--font-impact);
       font-weight: 400;
       font-size: 1rem;
@@ -676,8 +678,7 @@
       color: var(--ink);
       background: var(--surface);
       border: 2px solid var(--ink);
-      padding: 10px 18px;
-      margin-top: 12px;
+      padding: 12px 18px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -688,12 +689,21 @@
       color: #fff;
     }
 
-    /* QUEM EU SOU */
+    .btn-bauhaus.btn-highlight {
+      background: var(--bauhaus-yellow);
+    }
+
+    .btn-bauhaus.btn-highlight:hover {
+      background: var(--bauhaus-red);
+      color: #fff;
+    }
+
+    /* ==================== QUEM EU SOU (ALINHADO SEM ESPAÇO EM BRANCO) ==================== */
     .bio-grid {
       display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 48px;
-      align-items: start;
+      grid-template-columns: 360px 1fr;
+      gap: 44px;
+      align-items: stretch;
     }
 
     .bio-photo-frame {
@@ -701,38 +711,55 @@
       padding: 14px;
       background: var(--surface);
       box-shadow: 10px 10px 0px var(--bauhaus-red);
+      display: flex;
+      flex-direction: column;
     }
 
     .bio-photo-frame img {
       width: 100%;
-      aspect-ratio: 3 / 4;
+      height: 100%;
+      min-height: 430px;
       object-fit: cover;
       display: block;
     }
 
-    .bio-text h2 {
+    .bio-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bio-text-body h2 {
       font-family: var(--font-impact);
       font-weight: 400;
       font-size: 3rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      line-height: 1.1;
-      margin-bottom: 20px;
+      line-height: 1.05;
+      margin-bottom: 18px;
     }
 
-    .bio-text p {
-      font-size: 1.28rem;
-      line-height: 1.75;
-      margin-bottom: 20px;
+    .bio-text-body p {
+      font-size: 1.24rem;
+      line-height: 1.72;
+      margin-bottom: 18px;
       text-align: justify;
     }
 
+    /* Grade simétrica 2x2 alinhada com a largura total do texto */
     .bio-social-actions {
-      margin-top: 24px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: flex-start;
+      margin-top: 16px;
+      padding-top: 20px;
+      border-top: 3px solid var(--ink);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .bio-social-actions .btn-bauhaus {
+      width: 100%;
+      margin-top: 0;
+      box-shadow: 4px 4px 0px var(--ink);
     }
 
     /* ==================== FORMULÁRIO DE CONTATO BAUHAUS ==================== */
@@ -860,7 +887,7 @@
       background: var(--bauhaus-yellow);
     }
 
-    /* ==================== PLAYER INFERIOR FIXO PERSISTENTE (YOUTUBE MUSIC) ==================== */
+    /* ==================== PLAYER INFERIOR FIXO PERSISTENTE + FILA AO LADO ==================== */
     .bottom-player-bar {
       position: fixed;
       bottom: 0;
@@ -946,12 +973,15 @@
     }
 
     .bottom-player-bar.active .bottom-player-stage {
-      display: block;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 12px;
+      align-items: stretch;
     }
 
     .bottom-player-frame-wrap {
       width: 100%;
-      height: 158px;
+      height: 162px;
       border: 2px solid var(--ink);
       background: #0a0a0a;
       overflow: hidden;
@@ -962,6 +992,104 @@
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    /* Listagem lateral das próximas faixas */
+    .playlist-queue-box {
+      height: 162px;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .playlist-queue-head {
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .playlist-queue-head a {
+      color: var(--bauhaus-yellow);
+      text-decoration: none;
+    }
+
+    .playlist-queue-head a:hover {
+      text-decoration: underline;
+    }
+
+    .playlist-queue-list {
+      list-style: none;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      border-bottom: 1px solid #d4d3ce;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      transition: background-color 0.12s ease;
+    }
+
+    .queue-item:last-child {
+      border-bottom: none;
+    }
+
+    .queue-item:hover {
+      background: #fffdf5;
+    }
+
+    .queue-item.playing {
+      background: var(--bauhaus-yellow);
+      font-weight: 700;
+    }
+
+    .queue-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .queue-num {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .queue-item.playing .queue-num {
+      color: var(--ink);
+    }
+
+    .queue-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .queue-artist {
+      color: var(--muted);
+      font-size: 0.68rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .queue-item.playing .queue-artist {
+      color: var(--ink);
     }
 
     .footer {
@@ -980,6 +1108,10 @@
 
     /* ==================== ADAPTAÇÕES EXCLUSIVAS MOBILE (<= 820px) ==================== */
     @media (max-width: 820px) {
+      body.player-expanded {
+        padding-bottom: 330px;
+      }
+
       .topbar {
         padding: 0 14px;
       }
@@ -1162,18 +1294,22 @@
         box-shadow: 6px 6px 0px var(--bauhaus-red);
       }
 
-      .bio-text h2 {
+      .bio-photo-frame img {
+        min-height: auto;
+      }
+
+      .bio-text-body h2 {
         font-size: 2.2rem;
         text-align: center;
       }
 
-      .bio-text p {
+      .bio-text-body p {
         font-size: 1.08rem;
         text-align: left;
       }
 
       .bio-social-actions {
-        justify-content: center;
+        grid-template-columns: 1fr;
         gap: 10px;
       }
 
@@ -1185,12 +1321,18 @@
         font-size: 0.68rem;
       }
 
-      .bottom-player-stage {
+      .bottom-player-bar.active .bottom-player-stage {
+        grid-template-columns: 1fr;
         padding: 0 14px 10px;
+        gap: 8px;
       }
 
       .bottom-player-frame-wrap {
-        height: 145px;
+        height: 135px;
+      }
+
+      .playlist-queue-box {
+        height: 112px;
       }
     }
 
@@ -1322,18 +1464,21 @@
         </div>
 
         <div class="bio-text">
-          <h2>ALINE ASSIS</h2>
-          <p>
-            Cientista Social formada pela Pontifícia Universidade Católica de Campinas (PUC-Campinas) e graduanda em Jornalismo pela mesma instituição, com atuação transversal em reportagem investigativa, produção audiovisual, design editorial e comunicação interna.
-          </p>
-          <p>
-            Pesquisadora bolsista de Iniciação Científica (CNPq), investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
-          </p>
+          <div class="bio-text-body">
+            <h2>ALINE ASSIS</h2>
+            <p>
+              Cientista Social formada pela Pontifícia Universidade Católica de Campinas (PUC-Campinas) e graduanda em Jornalismo pela mesma instituição, com atuação transversal em reportagem investigativa, produção audiovisual, design editorial e comunicação interna.
+            </p>
+            <p>
+              Pesquisadora bolsista de Iniciação Científica (CNPq), investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
+            </p>
+          </div>
+
           <div class="bio-social-actions">
             <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn-bauhaus" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener">Currículo Lattes ↗</a>
             <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">Instagram ↗</a>
-            <button type="button" class="btn-bauhaus" onclick="openTabByName('contato')">Enviar Mensagem ↗</button>
+            <button type="button" class="btn-bauhaus btn-highlight" onclick="openTabByName('contato')">Enviar Mensagem ↗</button>
           </div>
         </div>
       </div>
@@ -1817,7 +1962,7 @@
     ALINE ASSIS • CAMPINAS / SP • JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA
   </footer>
 
-  <!-- BARRA INFERIOR FIXA PERSISTENTE (YOUTUBE MUSIC) -->
+  <!-- BARRA INFERIOR FIXA PERSISTENTE (PLAYER PEQUENO + LISTAGEM AO LADO) -->
   <div class="bottom-player-bar" id="bottomPlayerBar" aria-label="Player de Trilha Sonora">
     <div class="bottom-player-header">
       <div class="bottom-player-caption">
@@ -1831,6 +1976,7 @@
     </div>
 
     <div class="bottom-player-stage">
+      <!-- Player pequeno à esquerda -->
       <div class="bottom-player-frame-wrap">
         <iframe
           id="ytMusicFrame"
@@ -1840,11 +1986,63 @@
           allowfullscreen>
         </iframe>
       </div>
+
+      <!-- Listagem das faixas ao lado -->
+      <div class="playlist-queue-box">
+        <div class="playlist-queue-head">
+          <span>A SEGUIR NA PLAYLIST (CLIQUE PARA TOCAR)</span>
+          <a href="https://music.youtube.com/playlist?list=PLUuEFfZ_AhMw7cqLFpYjL2QkImmQNn5Qf" target="_blank" rel="noopener">Abrir no YT Music ↗</a>
+        </div>
+        <ul class="playlist-queue-list" id="playlistQueueList"></ul>
+      </div>
     </div>
   </div>
 
   <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
   <script>
+    const PLAYLIST_ID = 'PLUuEFfZ_AhMw7cqLFpYjL2QkImmQNn5Qf';
+
+    // Edite os nomes/artistas abaixo conforme as faixas exatas da sua playlist no YouTube Music
+    const playlistTracks = [
+      { index: 0, title: 'Faixa 01 — Playlist Trilha Sonora', artist: 'YouTube Music' },
+      { index: 1, title: 'Faixa 02 — Próxima música', artist: 'YouTube Music' },
+      { index: 2, title: 'Faixa 03 — Próxima música', artist: 'YouTube Music' },
+      { index: 3, title: 'Faixa 04 — Próxima música', artist: 'YouTube Music' },
+      { index: 4, title: 'Faixa 05 — Próxima música', artist: 'YouTube Music' },
+      { index: 5, title: 'Faixa 06 — Próxima música', artist: 'YouTube Music' }
+    ];
+
+    let activeTrackIndex = 0;
+
+    function renderPlaylistQueue() {
+      const listEl = document.getElementById('playlistQueueList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      playlistTracks.forEach((track, idx) => {
+        const li = document.createElement('li');
+        li.className = 'queue-item' + (idx === activeTrackIndex ? ' playing' : '');
+        li.onclick = () => selectPlaylistTrack(idx);
+        li.innerHTML = `
+          <div class="queue-item-left">
+            <span class="queue-num">${idx === activeTrackIndex ? '▶' : String(idx + 1).padStart(2, '0')}</span>
+            <span class="queue-title">${track.title}</span>
+          </div>
+          <span class="queue-artist">${track.artist}</span>
+        `;
+        listEl.appendChild(li);
+      });
+    }
+
+    function selectPlaylistTrack(idx) {
+      activeTrackIndex = idx;
+      const frame = document.getElementById('ytMusicFrame');
+      frame.setAttribute('src', `https://www.youtube.com/embed/videoseries?list=${PLAYLIST_ID}&index=${idx}&autoplay=1`);
+      renderPlaylistQueue();
+    }
+
+    renderPlaylistQueue();
+
     function toggleBottomPlayer() {
       const bar = document.getElementById('bottomPlayerBar');
       const frame = document.getElementById('ytMusicFrame');
@@ -1874,6 +2072,8 @@
       bar.classList.remove('active');
       document.body.classList.remove('player-expanded');
       frame.removeAttribute('src');
+      activeTrackIndex = 0;
+      renderPlaylistQueue();
       toggleBtn.innerHTML = '&#9654; OUVIR PLAYLIST';
       closeBtn.style.display = 'none';
     }
