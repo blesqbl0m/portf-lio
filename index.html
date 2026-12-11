@@ -270,12 +270,6 @@
       padding: 36px 24px 56px;
     }
 
-    .container-wide {
-      max-width: 100%;
-      margin: 0 auto;
-      padding: 28px 24px 56px;
-    }
-
     .tab-section {
       display: none;
     }
@@ -632,31 +626,146 @@
       margin-bottom: 48px;
     }
 
-    /* FOTOGRAFIA — PLAYER ÚNICO FLICKR EM CARROSSEL PÁGINA INTEIRA */
-    .flickr-fullpage-stage {
-      width: 100%;
-      height: 78vh;
-      min-height: 520px;
+    /* ==================== FOTOGRAFIA — QUADRO EM GRADE BAUHAUS ==================== */
+    .photo-mosaic-frame {
       border: 4px solid var(--ink);
-      background: #141414;
+      background: var(--ink);
       box-shadow: 10px 10px 0px var(--bauhaus-blue);
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .flickr-fullpage-stage iframe,
-    .flickr-fullpage-stage > a,
-    .flickr-fullpage-stage img {
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
-      object-fit: contain;
-      border: none !important;
+    .photo-mosaic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 4px;
+      background: var(--ink);
+    }
+
+    .photo-grid-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #141414;
+      border: none;
+      padding: 0;
+      overflow: hidden;
+      cursor: zoom-in;
       display: block;
+      width: 100%;
+    }
+
+    .photo-grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-grid-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-grid-item::after {
+      content: 'AMPLIAR +';
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--bauhaus-yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .photo-grid-item:hover::after {
+      opacity: 1;
+    }
+
+    /* LIGHTBOX EXCLUSIVO PARA AS FOTOS DA GRADE */
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(10, 10, 10, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .photo-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: 1120px;
+      width: 100%;
+      max-height: 82vh;
+      border: 4px solid var(--surface);
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-stage img {
+      width: 100%;
+      max-height: calc(82vh - 46px);
+      object-fit: contain;
+      display: block;
+      background: #0a0a0a;
+    }
+
+    .lightbox-bar {
+      min-height: 46px;
+      background: var(--surface);
+      color: var(--ink);
+      border-top: 3px solid var(--ink);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .lightbox-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lightbox-btn {
+      background: var(--bauhaus-yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .lightbox-btn:hover {
+      background: var(--bauhaus-red);
+      color: #fff;
+    }
+
+    .lightbox-btn.btn-close-lb {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .lightbox-btn.btn-close-lb:hover {
+      background: var(--bauhaus-red);
     }
 
     /* BOTÃO BAUHAUS */
@@ -757,7 +866,7 @@
       box-shadow: 4px 4px 0px var(--ink);
     }
 
-    /* ==================== CONTATO DIRETO BAUHAUS (GRADE REORGANIZADA) ==================== */
+    /* ==================== CONTATO DIRETO BAUHAUS ==================== */
     .contact-intro {
       font-size: 1.2rem;
       max-width: 780px;
@@ -942,11 +1051,6 @@
         padding: 24px 14px 48px;
       }
 
-      .container-wide {
-        max-width: 100%;
-        padding: 20px 12px 48px;
-      }
-
       .section-header {
         margin-bottom: 22px;
       }
@@ -1021,10 +1125,21 @@
         margin-bottom: 36px;
       }
 
-      .flickr-fullpage-stage {
-        height: 65vh;
-        min-height: 360px;
+      .photo-mosaic-frame {
         box-shadow: 6px 6px 0px var(--bauhaus-blue);
+      }
+
+      .photo-mosaic-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-bar {
+        flex-wrap: wrap;
+        font-size: 0.68rem;
       }
 
       .bio-grid {
@@ -1192,7 +1307,7 @@
               Cientista Social formada pela Pontifícia Universidade Católica de Campinas (PUC-Campinas) e graduanda em Jornalismo pela mesma instituição, com atuação transversal em reportagem investigativa, produção audiovisual, design editorial e comunicação interna.
             </p>
             <p>
-              Desde 2019 atuo com trabalhos e pesquisa voltadas à cultura e religiosidade popular. Atualmente bolsista de Iniciação Científica (CNPq), investigando as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. 
+              Pesquisadora bolsista de Iniciação Científica (CNPq), investiga as interseções entre tecnologia, inteligência artificial e letramento racial crítico por meio do projeto <em>Chatbot Nanã</em>. Também mantém o podcast e publicação autoral <em>Tramas e Trincas</em>.
             </p>
           </div>
 
@@ -1533,17 +1648,20 @@
       </div>
     </section>
 
-    <!-- ==================== 7. FOTOGRAFIA ==================== -->
+    <!-- ==================== 7. FOTOGRAFIA (GRADE DE FOTOS INCORPORADAS) ==================== -->
     <section id="fotografia" class="tab-section">
-      <div class="section-header" style="max-width: 1200px; margin: 0 auto 24px;">
+      <div class="section-header">
         <span class="shape-square"></span>
         <h2 class="section-title">FOTOGRAFIA</h2>
       </div>
 
-      <div class="flickr-fullpage-stage" id="flickrStage">
-        <a data-flickr-embed="true" data-context="true" href="https://www.flickr.com/photos/panaconha/33867245140/in/dateposted/" title="Acervo Fotográfico — Aline Assis">
-          <img src="https://live.staticflickr.com/2847/33867245140_a774577d59_b.jpg" width="1024" height="768" alt="Acervo Fotográfico — Aline Assis" />
-        </a>
+      <div class="photo-mosaic-frame">
+        <div class="photo-mosaic-grid" id="photoMosaicGrid">
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(0)" aria-label="Ampliar fotografia 1">
+            <img src="https://live.staticflickr.com/2847/33867245140_a774577d59_b.jpg" alt="Acervo Fotográfico — Aline Assis" loading="lazy" />
+          </button>
+          <!-- Para adicionar outras fotos já escolhidas, duplique o bloco <button> acima e troque o src e o número no openPhotoLightbox(1), (2)... -->
+        </div>
       </div>
     </section>
 
@@ -1675,12 +1793,71 @@
 
   </main>
 
+  <!-- MODAL LIGHTBOX PARA VISUALIZAR AS FOTOS DA GRADE -->
+  <div class="photo-lightbox" id="photoLightbox" onclick="if(event.target === this) closePhotoLightbox()" role="dialog" aria-modal="true" aria-label="Visualização de Fotografia">
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCounter">1 / 1</span>
+        <div class="lightbox-nav-group">
+          <button type="button" class="lightbox-btn" id="lbPrevBtn" onclick="stepPhotoLightbox(-1)">&#9664; ANTERIOR</button>
+          <button type="button" class="lightbox-btn" id="lbNextBtn" onclick="stepPhotoLightbox(1)">PRÓXIMA &#9654;</button>
+          <button type="button" class="lightbox-btn btn-close-lb" onclick="closePhotoLightbox()">&#10005; FECHAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer hidden-on-home" id="siteFooter">
-    JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA
+    ALINE ASSIS • CAMPINAS / SP • JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA
   </footer>
 
   <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
   <script>
+    let currentLightboxIndex = 0;
+
+    function getGalleryPhotos() {
+      return Array.from(document.querySelectorAll('#photoMosaicGrid .photo-grid-item img'));
+    }
+
+    function openPhotoLightbox(index) {
+      const photos = getGalleryPhotos();
+      if (!photos.length) return;
+      currentLightboxIndex = (index + photos.length) % photos.length;
+
+      const lightbox = document.getElementById('photoLightbox');
+      const imgEl = document.getElementById('lightboxImg');
+      const counterEl = document.getElementById('lightboxCounter');
+      const prevBtn = document.getElementById('lbPrevBtn');
+      const nextBtn = document.getElementById('lbNextBtn');
+
+      imgEl.src = photos[currentLightboxIndex].src;
+      imgEl.alt = photos[currentLightboxIndex].alt || 'Fotografia';
+      counterEl.textContent = `${currentLightboxIndex + 1} / ${photos.length}`;
+
+      const hasMultiple = photos.length > 1;
+      prevBtn.style.display = hasMultiple ? 'inline-block' : 'none';
+      nextBtn.style.display = hasMultiple ? 'inline-block' : 'none';
+
+      lightbox.classList.add('open');
+    }
+
+    function stepPhotoLightbox(step) {
+      openPhotoLightbox(currentLightboxIndex + step);
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photoLightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const lightbox = document.getElementById('photoLightbox');
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closePhotoLightbox();
+      if (e.key === 'ArrowLeft') stepPhotoLightbox(-1);
+      if (e.key === 'ArrowRight') stepPhotoLightbox(1);
+    });
+
     function handleEmailClick(e) {
       const email = 'alinealvesassis5@gmail.com';
       let blurred = false;
@@ -1736,17 +1913,6 @@
       }
     }
 
-    function loadFlickrScript() {
-      const oldScript = document.getElementById('flickr-embed-js');
-      if (oldScript) oldScript.remove();
-      const s = document.createElement('script');
-      s.id = 'flickr-embed-js';
-      s.async = true;
-      s.src = 'https://embedr.flickr.com/assets/client-code.js';
-      s.charset = 'utf-8';
-      document.body.appendChild(s);
-    }
-
     function openTab(tabId, btnElement) {
       const aliases = { texto: 'textos', video: 'videos' };
       const resolvedId = aliases[tabId] || tabId;
@@ -1793,14 +1959,6 @@
         masthead.classList.add('hidden-masthead');
       } else {
         masthead.classList.remove('hidden-masthead');
-      }
-
-      const mainContainer = document.getElementById('mainContainer');
-      if (resolvedId === 'fotografia') {
-        mainContainer.className = 'container-wide';
-        setTimeout(loadFlickrScript, 80);
-      } else {
-        mainContainer.className = 'container';
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
