@@ -35,6 +35,11 @@
       font-family: var(--font-serif);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+    }
+
+    body.player-expanded {
+      padding-bottom: 225px;
     }
 
     /* ==================== BARRA SUPERIOR (OCULTA NA HOME, VISÍVEL NAS ABAS INTERNAS) ==================== */
@@ -96,10 +101,10 @@
       color: var(--ink);
       font-family: var(--font-impact);
       font-weight: 400;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 6px 12px;
+      padding: 6px 10px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -168,9 +173,21 @@
       flex-shrink: 0;
     }
 
-    /* BOTÃO QUEM EU SOU NO CABEÇALHO DA HOME */
-    .masthead-bio-btn {
+    /* BOTÕES DE AÇÃO NO CABEÇALHO DA HOME */
+    .masthead-actions {
       margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .masthead-actions.hidden-on-inner {
+      display: none;
+    }
+
+    .masthead-bio-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -193,8 +210,14 @@
       border-color: var(--bauhaus-blue);
     }
 
-    .masthead-bio-btn.hidden-on-inner {
-      display: none;
+    .masthead-bio-btn.btn-contact-accent {
+      background: var(--bauhaus-yellow);
+    }
+
+    .masthead-bio-btn.btn-contact-accent:hover {
+      background: var(--bauhaus-red);
+      color: #fff;
+      border-color: var(--ink);
     }
 
     /* CABEÇALHO LIMPO BAUHAUS */
@@ -249,13 +272,13 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 36px 24px 72px;
+      padding: 36px 24px 56px;
     }
 
     .container-wide {
       max-width: 100%;
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 28px 24px 56px;
     }
 
     .tab-section {
@@ -656,6 +679,7 @@
       padding: 10px 18px;
       margin-top: 12px;
       text-align: center;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
 
@@ -704,11 +728,240 @@
     }
 
     .bio-social-actions {
-      margin-top: 28px;
+      margin-top: 24px;
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
       justify-content: flex-start;
+    }
+
+    /* ==================== FORMULÁRIO DE CONTATO BAUHAUS ==================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-info-box {
+      border: 3px solid var(--ink);
+      background: var(--surface);
+      padding: 28px;
+      box-shadow: 7px 7px 0px var(--bauhaus-blue);
+    }
+
+    .contact-info-box h3 {
+      font-family: var(--font-impact);
+      font-weight: 400;
+      font-size: 1.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .contact-info-box p {
+      font-size: 1.12rem;
+      margin-bottom: 18px;
+    }
+
+    .contact-direct-list {
+      list-style: none;
+      border-top: 2px solid var(--ink);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .contact-direct-list a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid var(--bauhaus-yellow);
+    }
+
+    .contact-direct-list a:hover {
+      background: var(--bauhaus-yellow);
+    }
+
+    .bauhaus-form {
+      border: 3px solid var(--ink);
+      background: var(--surface);
+      padding: 28px;
+      box-shadow: 7px 7px 0px var(--bauhaus-red);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      padding: 10px 12px;
+      outline: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      background: #ffffff;
+      border-color: var(--bauhaus-blue);
+    }
+
+    .form-submit-btn {
+      background: var(--ink);
+      color: #fff;
+      border: 2px solid var(--ink);
+      font-family: var(--font-impact);
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: all 0.15s ease;
+    }
+
+    .form-submit-btn:hover {
+      background: var(--bauhaus-yellow);
+      color: var(--ink);
+    }
+
+    .form-status {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: none;
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      background: var(--bauhaus-yellow);
+    }
+
+    /* ==================== PLAYER INFERIOR FIXO PERSISTENTE (YOUTUBE MUSIC) ==================== */
+    .bottom-player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1500;
+      background: var(--surface);
+      border-top: 4px solid var(--ink);
+    }
+
+    .bottom-player-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bottom-player-caption {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .player-status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bauhaus-red);
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .bottom-player-bar.active .player-status-dot {
+      background: #16a34a;
+    }
+
+    .bottom-player-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .player-action-btn {
+      background: var(--bauhaus-yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .player-action-btn:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .player-action-btn.btn-stop {
+      background: var(--surface);
+    }
+
+    .player-action-btn.btn-stop:hover {
+      background: var(--bauhaus-red);
+      color: #fff;
+    }
+
+    .bottom-player-stage {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 12px;
+      display: none;
+    }
+
+    .bottom-player-bar.active .bottom-player-stage {
+      display: block;
+    }
+
+    .bottom-player-frame-wrap {
+      width: 100%;
+      height: 158px;
+      border: 2px solid var(--ink);
+      background: #0a0a0a;
+      overflow: hidden;
+    }
+
+    .bottom-player-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     .footer {
@@ -763,7 +1016,6 @@
       .masthead-bio-btn {
         font-size: 0.72rem;
         padding: 7px 12px;
-        margin-top: 14px;
       }
 
       .social-link svg {
@@ -794,7 +1046,7 @@
         text-align: center;
         border: 2px solid var(--ink);
         padding: 9px 6px;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
 
       .masthead {
@@ -812,7 +1064,7 @@
       }
 
       .container {
-        padding: 24px 14px 56px;
+        padding: 24px 14px 48px;
       }
 
       .container-wide {
@@ -842,17 +1094,22 @@
         margin-bottom: 6px;
       }
 
-      .grid-2 {
+      .grid-2,
+      .contact-layout {
         grid-template-columns: 1fr;
         gap: 24px;
       }
 
-      .editorial-card {
-        padding: 16px;
+      .editorial-card,
+      .contact-info-box,
+      .bauhaus-form {
+        padding: 18px;
       }
 
-      .editorial-card.accent-red { box-shadow: 5px 5px 0px var(--bauhaus-red); }
-      .editorial-card.accent-blue { box-shadow: 5px 5px 0px var(--bauhaus-blue); }
+      .editorial-card.accent-red,
+      .bauhaus-form { box-shadow: 5px 5px 0px var(--bauhaus-red); }
+      .editorial-card.accent-blue,
+      .contact-info-box { box-shadow: 5px 5px 0px var(--bauhaus-blue); }
       .editorial-card.accent-yellow { box-shadow: 5px 5px 0px var(--bauhaus-yellow); }
 
       .card-headline {
@@ -919,6 +1176,22 @@
         justify-content: center;
         gap: 10px;
       }
+
+      .bottom-player-header {
+        padding: 8px 14px;
+      }
+
+      .bottom-player-caption {
+        font-size: 0.68rem;
+      }
+
+      .bottom-player-stage {
+        padding: 0 14px 10px;
+      }
+
+      .bottom-player-frame-wrap {
+        height: 145px;
+      }
     }
 
     @media (max-width: 380px) {
@@ -950,6 +1223,7 @@
           <li><button type="button" class="nav-btn" data-tab="design" data-color="red" onclick="openTab('design', this)">DESIGN</button></li>
           <li><button type="button" class="nav-btn" data-tab="fotografia" data-color="blue" onclick="openTab('fotografia', this)">FOTOGRAFIA</button></li>
           <li><button type="button" class="nav-btn" data-tab="pesquisa" data-color="yellow" onclick="openTab('pesquisa', this)">PESQUISA</button></li>
+          <li><button type="button" class="nav-btn" data-tab="contato" data-color="red" onclick="openTab('contato', this)">CONTATO</button></li>
         </ul>
       </nav>
 
@@ -971,12 +1245,15 @@
     </div>
   </header>
 
-  <!-- CABEÇALHO EDITORIAL LIMPO (VISÍVEL NA HOME E NAS ABAS DE MÍDIA; OCULTO EM QUEM EU SOU) -->
+  <!-- CABEÇALHO EDITORIAL LIMPO -->
   <div class="masthead" id="siteMasthead">
     <span class="masthead-city">CAMPINAS / SP</span>
     <h1 class="masthead-title">ALINE ASSIS</h1>
     <p class="masthead-areas">JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA</p>
-    <button type="button" class="masthead-bio-btn" id="mastheadBioBtn" onclick="openTabByName('sobre')">Quem Eu Sou</button>
+    <div class="masthead-actions" id="mastheadActions">
+      <button type="button" class="masthead-bio-btn" onclick="openTabByName('sobre')">Quem Eu Sou</button>
+      <button type="button" class="masthead-bio-btn btn-contact-accent" onclick="openTabByName('contato')">Contato</button>
+    </div>
   </div>
 
   <main class="container" id="mainContainer">
@@ -1056,6 +1333,7 @@
             <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn-bauhaus" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener">Currículo Lattes ↗</a>
             <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">Instagram ↗</a>
+            <button type="button" class="btn-bauhaus" onclick="openTabByName('contato')">Enviar Mensagem ↗</button>
           </div>
         </div>
       </div>
@@ -1409,7 +1687,6 @@
         <h2 class="section-title">PESQUISA</h2>
       </div>
 
-      <!-- Bloco 1: Chatbot Nanã -->
       <div class="meta-bar">
         <span class="tag-editorial">Chatbot Nanã</span>
         <a class="tag-pub" href="https://blesqbl0m.github.io/chatbot-nana/" target="_blank" rel="noopener" style="text-decoration: none;">Abrir Plataforma ↗</a>
@@ -1417,7 +1694,6 @@
       <h3 class="card-headline">Chatbot Nanã</h3>
       <iframe class="research-frame" src="https://blesqbl0m.github.io/chatbot-nana/" title="Pesquisa sobre Chatbot Nanã" loading="lazy"></iframe>
 
-      <!-- Bloco 2: Carrossel de Certificados -->
       <div class="section-header">
         <span class="shape-circle"></span>
         <h2 class="section-title">CERTIFICADOS</h2>
@@ -1479,14 +1755,129 @@
       </article>
     </section>
 
+    <!-- ==================== 9. CONTATO ==================== -->
+    <section id="contato" class="tab-section">
+      <div class="section-header">
+        <span class="shape-square"></span>
+        <h2 class="section-title">CONTATO</h2>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info-box">
+          <h3>VAMOS CONVERSAR</h3>
+          <p>
+            Disponível para pautas jornalísticas, projetos em comunicação interna e institucional, design editorial, produção audiovisual e colaborações em pesquisa.
+          </p>
+          <ul class="contact-direct-list">
+            <li>LOCALIZAÇÃO // CAMPINAS - SP</li>
+            <li>LINKEDIN // <a href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">linkedin.com/in/alinesaa ↗</a></li>
+            <li>INSTAGRAM // <a href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">@blesqbl0m ↗</a></li>
+            <li>SUBSTACK // <a href="https://tramasetrincas.substack.com/" target="_blank" rel="noopener">Tramas e Trincas ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Substitua SEU_ID_AQUI pelo endpoint gratuito criado em formspree.io -->
+        <form class="bauhaus-form" id="contactForm" action="https://formspree.io/f/SEU_ID_AQUI" method="POST">
+          <div class="form-group">
+            <label for="nome">Nome / Organização</label>
+            <input type="text" id="nome" name="nome" placeholder="Como posso te chamar?" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail para retorno</label>
+            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option value="Jornalismo / Pauta">Jornalismo / Pauta</option>
+              <option value="Comunicação & Design">Comunicação & Design Editorial</option>
+              <option value="Audiovisual & Fotografia">Audiovisual & Fotografia</option>
+              <option value="Pesquisa / Acadêmico">Pesquisa / Acadêmico</option>
+              <option value="Oportunidade Profissional">Oportunidade Profissional</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit-btn">ENVIAR MENSAGEM &#8599;</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer hidden-on-home" id="siteFooter">
     ALINE ASSIS • CAMPINAS / SP • JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA
   </footer>
 
+  <!-- BARRA INFERIOR FIXA PERSISTENTE (YOUTUBE MUSIC) -->
+  <div class="bottom-player-bar" id="bottomPlayerBar" aria-label="Player de Trilha Sonora">
+    <div class="bottom-player-header">
+      <div class="bottom-player-caption">
+        <span class="player-status-dot"></span>
+        <span>uma trilha sonora cai bem enquanto navega pelas mídias</span>
+      </div>
+      <div class="bottom-player-controls">
+        <button type="button" class="player-action-btn" id="togglePlayerBtn" onclick="toggleBottomPlayer()">&#9654; OUVIR PLAYLIST</button>
+        <button type="button" class="player-action-btn btn-stop" id="closePlayerBtn" onclick="stopBottomPlayer()" style="display: none;">&#10005; FECHAR</button>
+      </div>
+    </div>
+
+    <div class="bottom-player-stage">
+      <div class="bottom-player-frame-wrap">
+        <iframe
+          id="ytMusicFrame"
+          data-src="https://www.youtube.com/embed/videoseries?list=PLUuEFfZ_AhMw7cqLFpYjL2QkImmQNn5Qf"
+          title="Trilha Sonora — YouTube Music"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
   <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
   <script>
+    function toggleBottomPlayer() {
+      const bar = document.getElementById('bottomPlayerBar');
+      const frame = document.getElementById('ytMusicFrame');
+      const toggleBtn = document.getElementById('togglePlayerBtn');
+      const closeBtn = document.getElementById('closePlayerBtn');
+
+      const isActive = bar.classList.toggle('active');
+      document.body.classList.toggle('player-expanded', isActive);
+
+      if (isActive) {
+        if (!frame.getAttribute('src')) {
+          frame.setAttribute('src', frame.getAttribute('data-src'));
+        }
+        toggleBtn.innerHTML = '&#9660; RECOLHER';
+        closeBtn.style.display = 'inline-block';
+      } else {
+        toggleBtn.innerHTML = '&#9654; MOSTRAR PLAYER';
+      }
+    }
+
+    function stopBottomPlayer() {
+      const bar = document.getElementById('bottomPlayerBar');
+      const frame = document.getElementById('ytMusicFrame');
+      const toggleBtn = document.getElementById('togglePlayerBtn');
+      const closeBtn = document.getElementById('closePlayerBtn');
+
+      bar.classList.remove('active');
+      document.body.classList.remove('player-expanded');
+      frame.removeAttribute('src');
+      toggleBtn.innerHTML = '&#9654; OUVIR PLAYLIST';
+      closeBtn.style.display = 'none';
+    }
+
     function toggleMobileMenu() {
       const navList = document.getElementById('navTabsList');
       const menuBtn = document.getElementById('mobileMenuBtn');
@@ -1519,7 +1910,6 @@
     }
 
     function openTab(tabId, btnElement) {
-      // Normaliza aliases caso algum link antigo passe singular
       const aliases = { texto: 'textos', video: 'videos' };
       const resolvedId = aliases[tabId] || tabId;
 
@@ -1547,23 +1937,21 @@
 
       closeMobileMenu();
 
-      // Mostra a barra de navegação e o rodapé apenas quando estiver fora da Página Inicial
       const topbar = document.getElementById('siteTopbar');
       const footer = document.getElementById('siteFooter');
-      const mastheadBioBtn = document.getElementById('mastheadBioBtn');
+      const mastheadActions = document.getElementById('mastheadActions');
       if (resolvedId === 'inicio') {
         topbar.classList.add('hidden-on-home');
         footer.classList.add('hidden-on-home');
-        mastheadBioBtn.classList.remove('hidden-on-inner');
+        mastheadActions.classList.remove('hidden-on-inner');
       } else {
         topbar.classList.remove('hidden-on-home');
         footer.classList.remove('hidden-on-home');
-        mastheadBioBtn.classList.add('hidden-on-inner');
+        mastheadActions.classList.add('hidden-on-inner');
       }
 
-      // Oculta o cabeçalho principal apenas em Quem Eu Sou
       const masthead = document.getElementById('siteMasthead');
-      if (resolvedId === 'sobre') {
+      if (resolvedId === 'sobre' || resolvedId === 'contato') {
         masthead.classList.add('hidden-masthead');
       } else {
         masthead.classList.remove('hidden-masthead');
@@ -1585,6 +1973,41 @@
       const resolvedId = aliases[tabId] || tabId;
       const matchingBtn = document.querySelector(`.nav-btn[data-tab="${resolvedId}"]`);
       openTab(resolvedId, matchingBtn);
+    }
+
+    // Envio assíncrono do formulário (Formspree) sem sair da página
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const statusEl = document.getElementById('formStatus');
+        const actionUrl = contactForm.getAttribute('action');
+
+        if (actionUrl.includes('SEU_ID_AQUI')) {
+          statusEl.style.display = 'block';
+          statusEl.textContent = 'CONFIGURE SEU ID DO FORMSPREE NO CÓDIGO PARA ATIVAR O ENVIO.';
+          return;
+        }
+
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'ENVIANDO MENSAGEM...';
+
+        try {
+          const response = await fetch(actionUrl, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (response.ok) {
+            statusEl.textContent = 'MENSAGEM ENVIADA COM SUCESSO! RETORNO EM BREVE.';
+            contactForm.reset();
+          } else {
+            statusEl.textContent = 'NÃO FOI POSSÍVEL ENVIAR AGORA. TENTE PELO LINKEDIN OU INSTAGRAM.';
+          }
+        } catch (err) {
+          statusEl.textContent = 'ERRO DE CONEXÃO. TENTE NOVAMENTE.';
+        }
+      });
     }
 
     // Fallback automático para a foto osaci
