@@ -757,89 +757,86 @@
       box-shadow: 4px 4px 0px var(--ink);
     }
 
-    /* ==================== CONTATO DIRETO BAUHAUS ==================== */
+    /* ==================== CONTATO DIRETO BAUHAUS (GRADE REORGANIZADA) ==================== */
     .contact-intro {
       font-size: 1.2rem;
-      max-width: 760px;
+      max-width: 780px;
       margin-bottom: 32px;
     }
 
-    .contact-cards-grid {
+    .contact-bauhaus-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      border: 3px solid var(--ink);
+      background: var(--ink);
+      gap: 3px;
     }
 
-    .contact-channel-card {
-      border: 3px solid var(--ink);
+    .contact-block {
       background: var(--surface);
-      padding: 28px 24px;
+      padding: 32px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
+      min-height: 250px;
     }
 
-    .contact-channel-card.card-email { box-shadow: 8px 8px 0px var(--bauhaus-red); }
-    .contact-channel-card.card-linkedin { box-shadow: 8px 8px 0px var(--bauhaus-blue); }
-    .contact-channel-card.card-instagram { box-shadow: 8px 8px 0px var(--bauhaus-yellow); }
+    .contact-block.block-red { border-top: 10px solid var(--bauhaus-red); }
+    .contact-block.block-blue { border-top: 10px solid var(--bauhaus-blue); }
+    .contact-block.block-yellow { border-top: 10px solid var(--bauhaus-yellow); }
 
-    .contact-channel-top {
+    .contact-block-head {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .contact-channel-tag {
-      align-self: flex-start;
+    .contact-block-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      background: var(--ink);
-      color: #fff;
-      padding: 3px 8px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
     }
 
-    .contact-channel-card h3 {
+    .contact-block h3 {
       font-family: var(--font-impact);
       font-weight: 400;
-      font-size: 2rem;
+      font-size: 2.2rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .contact-handle {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
+      line-height: 1.05;
       color: var(--ink);
-      word-break: break-all;
     }
 
-    .contact-btn-stack {
+    .contact-block-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .contact-btn-stack .btn-bauhaus {
+    .contact-block-actions .btn-bauhaus {
       width: 100%;
       box-shadow: 4px 4px 0px var(--ink);
     }
 
-    .copy-feedback {
+    .btn-copy-subtle {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--ink);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy-subtle:hover {
       background: var(--bauhaus-yellow);
-      border: 2px solid var(--ink);
-      padding: 4px 8px;
-      text-align: center;
-      display: none;
     }
 
     .footer {
@@ -958,7 +955,8 @@
         font-size: 1.75rem;
       }
 
-      .bauhaus-home-grid {
+      .bauhaus-home-grid,
+      .contact-bauhaus-grid {
         grid-template-columns: 1fr;
       }
 
@@ -967,28 +965,28 @@
         padding: 22px 20px;
       }
 
+      .contact-block {
+        min-height: auto;
+        padding: 24px 20px;
+      }
+
       .tile-title {
         font-size: 1.75rem;
         margin-bottom: 6px;
       }
 
-      .grid-2,
-      .contact-cards-grid {
+      .grid-2 {
         grid-template-columns: 1fr;
         gap: 24px;
       }
 
-      .editorial-card,
-      .contact-channel-card {
+      .editorial-card {
         padding: 18px;
       }
 
-      .editorial-card.accent-red,
-      .contact-channel-card.card-email { box-shadow: 5px 5px 0px var(--bauhaus-red); }
-      .editorial-card.accent-blue,
-      .contact-channel-card.card-linkedin { box-shadow: 5px 5px 0px var(--bauhaus-blue); }
-      .editorial-card.accent-yellow,
-      .contact-channel-card.card-instagram { box-shadow: 5px 5px 0px var(--bauhaus-yellow); }
+      .editorial-card.accent-red { box-shadow: 5px 5px 0px var(--bauhaus-red); }
+      .editorial-card.accent-blue { box-shadow: 5px 5px 0px var(--bauhaus-blue); }
+      .editorial-card.accent-yellow { box-shadow: 5px 5px 0px var(--bauhaus-yellow); }
 
       .card-headline {
         font-size: 1.3rem;
@@ -1632,48 +1630,44 @@
       </div>
 
       <p class="contact-intro">
-        Disponível para pautas jornalísticas, projetos em comunicação interna e institucional, design editorial, produção audiovisual e colaborações em pesquisa. Escolha um dos canais abaixo:
+        Disponível para pautas jornalísticas, projetos em comunicação interna e institucional, design editorial, produção audiovisual e colaborações em pesquisa.
       </p>
 
-      <div class="contact-cards-grid">
+      <div class="contact-bauhaus-grid">
         <!-- E-MAIL -->
-        <article class="contact-channel-card card-email">
-          <div class="contact-channel-top">
-            <span class="contact-channel-tag">Correio Eletrônico</span>
+        <article class="contact-block block-red">
+          <div class="contact-block-head">
+            <span class="contact-block-label">Correio Eletrônico</span>
             <h3>E-MAIL</h3>
-            <p class="contact-handle">alinealvesassis5@gmail.com</p>
           </div>
 
-          <div class="contact-btn-stack">
+          <div class="contact-block-actions">
             <a class="btn-bauhaus btn-highlight" href="mailto:alinealvesassis5@gmail.com" onclick="handleEmailClick(event)">ENVIAR E-MAIL &#8599;</a>
-            <button type="button" class="btn-bauhaus" onclick="copyEmailAddress()">COPIAR ENDEREÇO</button>
-            <span class="copy-feedback" id="copyFeedback">E-mail copiado!</span>
+            <button type="button" class="btn-copy-subtle" id="copyEmailBtn" onclick="copyEmailAddress()">COPIAR E-MAIL</button>
           </div>
         </article>
 
         <!-- LINKEDIN -->
-        <article class="contact-channel-card card-linkedin">
-          <div class="contact-channel-top">
-            <span class="contact-channel-tag">Rede Profissional</span>
+        <article class="contact-block block-blue">
+          <div class="contact-block-head">
+            <span class="contact-block-label">Rede Profissional</span>
             <h3>LINKEDIN</h3>
-            <p class="contact-handle">linkedin.com/in/alinesaa</p>
           </div>
 
-          <div class="contact-btn-stack">
-            <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener noreferrer">ACESSAR LINKEDIN &#8599;</a>
+          <div class="contact-block-actions">
+            <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener noreferrer">ACESSAR PERFIL &#8599;</a>
           </div>
         </article>
 
         <!-- INSTAGRAM -->
-        <article class="contact-channel-card card-instagram">
-          <div class="contact-channel-top">
-            <span class="contact-channel-tag">Portfólio & Contato</span>
+        <article class="contact-block block-yellow">
+          <div class="contact-block-head">
+            <span class="contact-block-label">Portfólio & Mensagens</span>
             <h3>INSTAGRAM</h3>
-            <p class="contact-handle">@blesqbl0m</p>
           </div>
 
-          <div class="contact-btn-stack">
-            <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener noreferrer">ACESSAR INSTAGRAM &#8599;</a>
+          <div class="contact-block-actions">
+            <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener noreferrer">ACESSAR PERFIL &#8599;</a>
           </div>
         </article>
       </div>
@@ -1688,8 +1682,6 @@
   <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
   <script>
     function handleEmailClick(e) {
-      // Dispara o cliente de e-mail padrão do dispositivo (Outlook, Apple Mail, Gmail App, Thunderbird, etc.)
-      // e garante fallback para webmail caso nenhum aplicativo esteja associado no navegador desktop.
       const email = 'alinealvesassis5@gmail.com';
       let blurred = false;
       const onBlur = () => { blurred = true; };
@@ -1705,12 +1697,14 @@
 
     function copyEmailAddress() {
       const email = 'alinealvesassis5@gmail.com';
-      const feedback = document.getElementById('copyFeedback');
+      const btn = document.getElementById('copyEmailBtn');
+      const notify = () => {
+        btn.textContent = 'COPIADO!';
+        setTimeout(() => { btn.textContent = 'COPIAR E-MAIL'; }, 2200);
+      };
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => {
-          feedback.style.display = 'block';
-          setTimeout(() => { feedback.style.display = 'none'; }, 2500);
-        });
+        navigator.clipboard.writeText(email).then(notify);
       } else {
         const temp = document.createElement('input');
         temp.value = email;
@@ -1718,8 +1712,7 @@
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        feedback.style.display = 'block';
-        setTimeout(() => { feedback.style.display = 'none'; }, 2500);
+        notify();
       }
     }
 
