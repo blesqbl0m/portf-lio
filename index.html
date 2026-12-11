@@ -168,6 +168,35 @@
       flex-shrink: 0;
     }
 
+    /* BOTÃO QUEM EU SOU NO CABEÇALHO DA HOME */
+    .masthead-bio-btn {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .masthead-bio-btn:hover {
+      background-color: var(--bauhaus-blue);
+      color: #fff;
+      border-color: var(--bauhaus-blue);
+    }
+
+    .masthead-bio-btn.hidden-on-inner {
+      display: none;
+    }
+
     /* CABEÇALHO LIMPO BAUHAUS */
     .masthead {
       max-width: 1200px;
@@ -299,11 +328,11 @@
 
     .home-tile {
       background: var(--surface);
-      padding: 34px 28px;
+      padding: 36px 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 230px;
+      justify-content: center;
+      min-height: 185px;
       cursor: pointer;
       transition: background-color 0.15s ease;
       text-align: left;
@@ -318,18 +347,10 @@
     .home-tile.tile-blue { border-top: 10px solid var(--bauhaus-blue); }
     .home-tile.tile-yellow { border-top: 10px solid var(--bauhaus-yellow); }
 
-    .tile-number {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      display: inline-block;
-    }
-
     .tile-title {
       font-family: var(--font-impact);
       font-weight: 400;
-      font-size: 2.05rem;
+      font-size: 2.15rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       line-height: 1.15;
@@ -339,9 +360,10 @@
 
     .tile-sub {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       text-transform: uppercase;
+      line-height: 1.4;
     }
 
     /* ==================== GRIDS 2 COLUNAS SIMÉTRICAS ==================== */
@@ -703,6 +725,10 @@
       font-weight: 700;
     }
 
+    .footer.hidden-on-home {
+      display: none;
+    }
+
     /* ==================== ADAPTAÇÕES EXCLUSIVAS MOBILE (<= 820px) ==================== */
     @media (max-width: 820px) {
       .topbar {
@@ -738,6 +764,12 @@
         padding: 7px 10px;
       }
 
+      .masthead-bio-btn {
+        font-size: 0.72rem;
+        padding: 7px 12px;
+        margin-top: 14px;
+      }
+
       .social-link svg {
         width: 13px;
         height: 13px;
@@ -770,7 +802,7 @@
       }
 
       .masthead {
-        padding: 24px 14px 18px;
+        padding: 24px 14px 20px;
       }
 
       .masthead-title {
@@ -805,16 +837,12 @@
       }
 
       .home-tile {
-        min-height: 135px;
-        padding: 20px 20px;
-      }
-
-      .tile-number {
-        margin-bottom: 8px;
+        min-height: 112px;
+        padding: 22px 20px;
       }
 
       .tile-title {
-        font-size: 1.7rem;
+        font-size: 1.75rem;
         margin-bottom: 6px;
       }
 
@@ -951,68 +979,48 @@
   <div class="masthead" id="siteMasthead">
     <span class="masthead-city">CAMPINAS / SP</span>
     <h1 class="masthead-title">ALINE ASSIS</h1>
-    <p class="masthead-areas">JORNALISMO • AUDIOVISUAL • DESIGN EDITORIAL • PESQUISA</p>
+    <p class="masthead-areas">JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA</p>
+    <button class="masthead-bio-btn" id="mastheadBioBtn" onclick="openTabByName('sobre')">Quem Eu Sou</button>
   </div>
 
   <main class="container" id="mainContainer">
 
-    <!-- ==================== 1. PÁGINA INICIAL (SEM FAIXA SUPERIOR, REDES CENTRALIZADAS EMBAIXO) ==================== -->
+    <!-- ==================== 1. PÁGINA INICIAL ==================== -->
     <section id="inicio" class="tab-section active">
       <div class="bauhaus-home-grid">
         <button class="home-tile tile-red" onclick="openTabByName('textos')">
-          <span class="tile-number">01 // CADERNO</span>
-          <div>
-            <h2 class="tile-title">TEXTOS</h2>
-            <p class="tile-sub">Reportagens, Ensaios & Opinião</p>
-          </div>
+          <h2 class="tile-title">TEXTOS</h2>
+          <p class="tile-sub">Reportagens, Ensaios & Opinião</p>
         </button>
 
         <button class="home-tile tile-yellow" onclick="openTabByName('audio')">
-          <span class="tile-number">02 // SONORO</span>
-          <div>
-            <h2 class="tile-title">ÁUDIO</h2>
-            <p class="tile-sub">Radiojornalismo & Podcast</p>
-          </div>
+          <h2 class="tile-title">ÁUDIO</h2>
+          <p class="tile-sub">Radiojornalismo & Podcast</p>
         </button>
 
         <button class="home-tile tile-blue" onclick="openTabByName('videos')">
-          <span class="tile-number">03 // TELA</span>
-          <div>
-            <h2 class="tile-title">VÍDEOS</h2>
-            <p class="tile-sub">Documentários & Roteiro</p>
-          </div>
+          <h2 class="tile-title">VÍDEOS</h2>
+          <p class="tile-sub">Documentários & Roteiro</p>
         </button>
 
         <button class="home-tile tile-blue" onclick="openTabByName('design')">
-          <span class="tile-number">04 // GRÁFICO</span>
-          <div>
-            <h2 class="tile-title">DESIGN</h2>
-            <p class="tile-sub">Diagramação, Cartilhas & Campanhas</p>
-          </div>
+          <h2 class="tile-title">DESIGN</h2>
+          <p class="tile-sub">Diagramação, Cartilhas & Campanhas</p>
         </button>
 
         <button class="home-tile tile-red" onclick="openTabByName('fotografia')">
-          <span class="tile-number">05 // OLHAR</span>
-          <div>
-            <h2 class="tile-title">FOTOGRAFIA</h2>
-            <p class="tile-sub">Acervo Documental & Urbano</p>
-          </div>
+          <h2 class="tile-title">FOTOGRAFIA</h2>
+          <p class="tile-sub">Acervo Documental & Urbano</p>
         </button>
 
         <button class="home-tile tile-yellow" onclick="openTabByName('pesquisa')">
-          <span class="tile-number">06 // CIÊNCIA</span>
-          <div>
-            <h2 class="tile-title">PESQUISA</h2>
-            <p class="tile-sub">Chatbot Nanã & Certificados</p>
-          </div>
+          <h2 class="tile-title">PESQUISA</h2>
+          <p class="tile-sub">Chatbot Nanã & Certificados</p>
         </button>
       </div>
 
-      <!-- REDES SOCIAIS E PERFIL CENTRALIZADOS NO CANTO INFERIOR DA HOME -->
+      <!-- REDES SOCIAIS CENTRALIZADAS NO CANTO INFERIOR DA HOME -->
       <div class="home-social-footer">
-        <button class="social-link" style="cursor: pointer;" onclick="openTabByName('sobre')">
-          <span>Quem Eu Sou</span>
-        </button>
         <a class="social-link" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener noreferrer" title="Instagram">
           <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           <span>Instagram</span>
@@ -1384,7 +1392,7 @@
       </div>
     </section>
 
-    <!-- ==================== 7. FOTOGRAFIA (APENAS UM EMBED FLICKR EM CARROSSEL PÁGINA INTEIRA) ==================== -->
+    <!-- ==================== 7. FOTOGRAFIA ==================== -->
     <section id="fotografia" class="tab-section">
       <div class="section-header" style="max-width: 1200px; margin: 0 auto 24px;">
         <span class="shape-square"></span>
@@ -1477,8 +1485,8 @@
 
   </main>
 
-  <footer class="footer">
-    ALINE ASSIS • CAMPINAS / SP • JORNALISMO • AUDIOVISUAL • DESIGN EDITORIAL • PESQUISA
+  <footer class="footer hidden-on-home" id="siteFooter">
+    ALINE ASSIS • CAMPINAS / SP • JORNALISMO • ANTROPOLOGIA • AUDIOVISUAL • DESIGN • PESQUISA
   </footer>
 
   <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
@@ -1528,12 +1536,18 @@
 
       closeMobileMenu();
 
-      // Mostra a barra de navegação apenas quando estiver fora da Página Inicial
+      // Mostra a barra de navegação e o rodapé apenas quando estiver fora da Página Inicial
       const topbar = document.getElementById('siteTopbar');
+      const footer = document.getElementById('siteFooter');
+      const mastheadBioBtn = document.getElementById('mastheadBioBtn');
       if (tabId === 'inicio') {
         topbar.classList.add('hidden-on-home');
+        footer.classList.add('hidden-on-home');
+        mastheadBioBtn.classList.remove('hidden-on-inner');
       } else {
         topbar.classList.remove('hidden-on-home');
+        footer.classList.remove('hidden-on-home');
+        mastheadBioBtn.classList.add('hidden-on-inner');
       }
 
       // Oculta o cabeçalho principal apenas em Quem Eu Sou
