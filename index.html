@@ -664,6 +664,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       font-family: var(--font-impact);
       font-weight: 400;
       font-size: 1rem;
@@ -693,7 +694,7 @@
       color: #fff;
     }
 
-    /* ==================== QUEM EU SOU (ALINHADO SEM ESPAÇO EM BRANCO) ==================== */
+    /* ==================== QUEM EU SOU ==================== */
     .bio-grid {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -741,7 +742,6 @@
       text-align: justify;
     }
 
-    /* Grade simétrica 2x2 alinhada com a largura total do texto */
     .bio-social-actions {
       margin-top: 16px;
       padding-top: 20px;
@@ -757,129 +757,89 @@
       box-shadow: 4px 4px 0px var(--ink);
     }
 
-    /* ==================== FORMULÁRIO DE CONTATO BAUHAUS ==================== */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 36px;
-      align-items: start;
+    /* ==================== CONTATO DIRETO BAUHAUS ==================== */
+    .contact-intro {
+      font-size: 1.2rem;
+      max-width: 760px;
+      margin-bottom: 32px;
     }
 
-    .contact-info-box {
+    .contact-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .contact-channel-card {
       border: 3px solid var(--ink);
       background: var(--surface);
-      padding: 28px;
-      box-shadow: 7px 7px 0px var(--bauhaus-blue);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .contact-info-box h3 {
-      font-family: var(--font-impact);
-      font-weight: 400;
-      font-size: 1.85rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
+    .contact-channel-card.card-email { box-shadow: 8px 8px 0px var(--bauhaus-red); }
+    .contact-channel-card.card-linkedin { box-shadow: 8px 8px 0px var(--bauhaus-blue); }
+    .contact-channel-card.card-instagram { box-shadow: 8px 8px 0px var(--bauhaus-yellow); }
 
-    .contact-info-box p {
-      font-size: 1.12rem;
-      margin-bottom: 18px;
-    }
-
-    .contact-direct-list {
-      list-style: none;
-      border-top: 2px solid var(--ink);
-      padding-top: 16px;
+    .contact-channel-top {
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .contact-channel-tag {
+      align-self: flex-start;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .contact-direct-list a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 2px solid var(--bauhaus-yellow);
-    }
-
-    .contact-direct-list a:hover {
-      background: var(--bauhaus-yellow);
-    }
-
-    .bauhaus-form {
-      border: 3px solid var(--ink);
-      background: var(--surface);
-      padding: 28px;
-      box-shadow: 7px 7px 0px var(--bauhaus-red);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      border: 2px solid var(--ink);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      padding: 10px 12px;
-      outline: none;
-      transition: background-color 0.15s ease;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      background: #ffffff;
-      border-color: var(--bauhaus-blue);
-    }
-
-    .form-submit-btn {
       background: var(--ink);
       color: #fff;
-      border: 2px solid var(--ink);
+      padding: 3px 8px;
+    }
+
+    .contact-channel-card h3 {
       font-family: var(--font-impact);
-      font-size: 1.15rem;
-      letter-spacing: 0.08em;
+      font-weight: 400;
+      font-size: 2rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 12px 24px;
-      cursor: pointer;
-      align-self: flex-start;
-      transition: all 0.15s ease;
+      line-height: 1.1;
     }
 
-    .form-submit-btn:hover {
-      background: var(--bauhaus-yellow);
-      color: var(--ink);
-    }
-
-    .form-status {
+    .contact-handle {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      display: none;
-      padding: 10px 12px;
-      border: 2px solid var(--ink);
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .contact-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-btn-stack .btn-bauhaus {
+      width: 100%;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
       background: var(--bauhaus-yellow);
+      border: 2px solid var(--ink);
+      padding: 4px 8px;
+      text-align: center;
+      display: none;
     }
 
     .footer {
@@ -1013,22 +973,22 @@
       }
 
       .grid-2,
-      .contact-layout {
+      .contact-cards-grid {
         grid-template-columns: 1fr;
         gap: 24px;
       }
 
       .editorial-card,
-      .contact-info-box,
-      .bauhaus-form {
+      .contact-channel-card {
         padding: 18px;
       }
 
       .editorial-card.accent-red,
-      .bauhaus-form { box-shadow: 5px 5px 0px var(--bauhaus-red); }
+      .contact-channel-card.card-email { box-shadow: 5px 5px 0px var(--bauhaus-red); }
       .editorial-card.accent-blue,
-      .contact-info-box { box-shadow: 5px 5px 0px var(--bauhaus-blue); }
-      .editorial-card.accent-yellow { box-shadow: 5px 5px 0px var(--bauhaus-yellow); }
+      .contact-channel-card.card-linkedin { box-shadow: 5px 5px 0px var(--bauhaus-blue); }
+      .editorial-card.accent-yellow,
+      .contact-channel-card.card-instagram { box-shadow: 5px 5px 0px var(--bauhaus-yellow); }
 
       .card-headline {
         font-size: 1.3rem;
@@ -1242,7 +1202,7 @@
             <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn-bauhaus" href="https://busca-cv-lattes.cnpq.br/curriculo/9441099905264514" target="_blank" rel="noopener">Currículo Lattes ↗</a>
             <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">Instagram ↗</a>
-            <button type="button" class="btn-bauhaus btn-highlight" onclick="openTabByName('contato')">Enviar Mensagem ↗</button>
+            <button type="button" class="btn-bauhaus btn-highlight" onclick="openTabByName('contato')">Contato ↗</button>
           </div>
         </div>
       </div>
@@ -1671,52 +1631,51 @@
         <h2 class="section-title">CONTATO</h2>
       </div>
 
-      <div class="contact-layout">
-        <div class="contact-info-box">
-          <h3>VAMOS CONVERSAR</h3>
-          <p>
-            Disponível para pautas jornalísticas, projetos em comunicação interna e institucional, design editorial, produção audiovisual e colaborações em pesquisa.
-          </p>
-          <ul class="contact-direct-list">
-            <li>LOCALIZAÇÃO // CAMPINAS - SP</li>
-            <li>LINKEDIN // <a href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener">linkedin.com/in/alinesaa ↗</a></li>
-            <li>INSTAGRAM // <a href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener">@blesqbl0m ↗</a></li>
-            <li>SUBSTACK // <a href="https://tramasetrincas.substack.com/" target="_blank" rel="noopener">Tramas e Trincas ↗</a></li>
-          </ul>
-        </div>
+      <p class="contact-intro">
+        Disponível para pautas jornalísticas, projetos em comunicação interna e institucional, design editorial, produção audiovisual e colaborações em pesquisa. Escolha um dos canais abaixo:
+      </p>
 
-        <!-- Substitua SEU_ID_AQUI pelo endpoint gratuito criado em formspree.io -->
-        <form class="bauhaus-form" id="contactForm" action="https://formspree.io/f/SEU_ID_AQUI" method="POST">
-          <div class="form-group">
-            <label for="nome">Nome / Organização</label>
-            <input type="text" id="nome" name="nome" placeholder="Como posso te chamar?" required />
+      <div class="contact-cards-grid">
+        <!-- E-MAIL -->
+        <article class="contact-channel-card card-email">
+          <div class="contact-channel-top">
+            <span class="contact-channel-tag">Correio Eletrônico</span>
+            <h3>E-MAIL</h3>
+            <p class="contact-handle">alinealvesassis5@gmail.com</p>
           </div>
 
-          <div class="form-group">
-            <label for="email">E-mail para retorno</label>
-            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required />
+          <div class="contact-btn-stack">
+            <a class="btn-bauhaus btn-highlight" href="mailto:alinealvesassis5@gmail.com" onclick="handleEmailClick(event)">ENVIAR E-MAIL &#8599;</a>
+            <button type="button" class="btn-bauhaus" onclick="copyEmailAddress()">COPIAR ENDEREÇO</button>
+            <span class="copy-feedback" id="copyFeedback">E-mail copiado!</span>
+          </div>
+        </article>
+
+        <!-- LINKEDIN -->
+        <article class="contact-channel-card card-linkedin">
+          <div class="contact-channel-top">
+            <span class="contact-channel-tag">Rede Profissional</span>
+            <h3>LINKEDIN</h3>
+            <p class="contact-handle">linkedin.com/in/alinesaa</p>
           </div>
 
-          <div class="form-group">
-            <label for="assunto">Assunto</label>
-            <select id="assunto" name="assunto">
-              <option value="Jornalismo / Pauta">Jornalismo / Pauta</option>
-              <option value="Comunicação & Design">Comunicação & Design Editorial</option>
-              <option value="Audiovisual & Fotografia">Audiovisual & Fotografia</option>
-              <option value="Pesquisa / Acadêmico">Pesquisa / Acadêmico</option>
-              <option value="Oportunidade Profissional">Oportunidade Profissional</option>
-              <option value="Outro">Outro</option>
-            </select>
+          <div class="contact-btn-stack">
+            <a class="btn-bauhaus" href="https://www.linkedin.com/in/alinesaa/" target="_blank" rel="noopener noreferrer">ACESSAR LINKEDIN &#8599;</a>
+          </div>
+        </article>
+
+        <!-- INSTAGRAM -->
+        <article class="contact-channel-card card-instagram">
+          <div class="contact-channel-top">
+            <span class="contact-channel-tag">Portfólio & Contato</span>
+            <h3>INSTAGRAM</h3>
+            <p class="contact-handle">@blesqbl0m</p>
           </div>
 
-          <div class="form-group">
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+          <div class="contact-btn-stack">
+            <a class="btn-bauhaus" href="https://www.instagram.com/blesqbl0m/" target="_blank" rel="noopener noreferrer">ACESSAR INSTAGRAM &#8599;</a>
           </div>
-
-          <button type="submit" class="form-submit-btn">ENVIAR MENSAGEM &#8599;</button>
-          <div class="form-status" id="formStatus"></div>
-        </form>
+        </article>
       </div>
     </section>
 
@@ -1728,6 +1687,42 @@
 
   <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
   <script>
+    function handleEmailClick(e) {
+      // Dispara o cliente de e-mail padrão do dispositivo (Outlook, Apple Mail, Gmail App, Thunderbird, etc.)
+      // e garante fallback para webmail caso nenhum aplicativo esteja associado no navegador desktop.
+      const email = 'alinealvesassis5@gmail.com';
+      let blurred = false;
+      const onBlur = () => { blurred = true; };
+      window.addEventListener('blur', onBlur, { once: true });
+
+      setTimeout(() => {
+        window.removeEventListener('blur', onBlur);
+        if (!blurred) {
+          window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`, '_blank', 'noopener,noreferrer');
+        }
+      }, 650);
+    }
+
+    function copyEmailAddress() {
+      const email = 'alinealvesassis5@gmail.com';
+      const feedback = document.getElementById('copyFeedback');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          feedback.style.display = 'block';
+          setTimeout(() => { feedback.style.display = 'none'; }, 2500);
+        });
+      } else {
+        const temp = document.createElement('input');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        feedback.style.display = 'block';
+        setTimeout(() => { feedback.style.display = 'none'; }, 2500);
+      }
+    }
+
     function toggleMobileMenu() {
       const navList = document.getElementById('navTabsList');
       const menuBtn = document.getElementById('mobileMenuBtn');
@@ -1823,41 +1818,6 @@
       const resolvedId = aliases[tabId] || tabId;
       const matchingBtn = document.querySelector(`.nav-btn[data-tab="${resolvedId}"]`);
       openTab(resolvedId, matchingBtn);
-    }
-
-    // Envio assíncrono do formulário (Formspree) sem sair da página
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-      contactForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const statusEl = document.getElementById('formStatus');
-        const actionUrl = contactForm.getAttribute('action');
-
-        if (actionUrl.includes('SEU_ID_AQUI')) {
-          statusEl.style.display = 'block';
-          statusEl.textContent = 'CONFIGURE SEU ID DO FORMSPREE NO CÓDIGO PARA ATIVAR O ENVIO.';
-          return;
-        }
-
-        statusEl.style.display = 'block';
-        statusEl.textContent = 'ENVIANDO MENSAGEM...';
-
-        try {
-          const response = await fetch(actionUrl, {
-            method: 'POST',
-            body: new FormData(contactForm),
-            headers: { 'Accept': 'application/json' }
-          });
-          if (response.ok) {
-            statusEl.textContent = 'MENSAGEM ENVIADA COM SUCESSO! RETORNO EM BREVE.';
-            contactForm.reset();
-          } else {
-            statusEl.textContent = 'NÃO FOI POSSÍVEL ENVIAR AGORA. TENTE PELO LINKEDIN OU INSTAGRAM.';
-          }
-        } catch (err) {
-          statusEl.textContent = 'ERRO DE CONEXÃO. TENTE NOVAMENTE.';
-        }
-      });
     }
 
     // Fallback automático para a foto osaci
