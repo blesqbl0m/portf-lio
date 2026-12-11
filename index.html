@@ -270,6 +270,12 @@
       padding: 36px 24px 56px;
     }
 
+    .container-wide {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+    }
+
     .tab-section {
       display: none;
     }
@@ -626,8 +632,9 @@
       margin-bottom: 48px;
     }
 
-    /* ==================== FOTOGRAFIA — QUADRO EM GRADE BAUHAUS ==================== */
+    /* ==================== FOTOGRAFIA — QUADRO EM GRADE 3x5 BAUHAUS ==================== */
     .photo-mosaic-frame {
+      width: 100%;
       border: 4px solid var(--ink);
       background: var(--ink);
       box-shadow: 10px 10px 0px var(--bauhaus-blue);
@@ -635,7 +642,7 @@
 
     .photo-mosaic-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       background: var(--ink);
     }
@@ -684,7 +691,7 @@
       opacity: 1;
     }
 
-    /* LIGHTBOX EXCLUSIVO PARA AS FOTOS DA GRADE */
+    /* LIGHTBOX EXCLUSIVO PARA AS 15 FOTOS DA GRADE */
     .photo-lightbox {
       position: fixed;
       inset: 0;
@@ -705,7 +712,7 @@
       position: relative;
       max-width: 1120px;
       width: 100%;
-      max-height: 82vh;
+      max-height: 84vh;
       border: 4px solid var(--surface);
       background: #0a0a0a;
       display: flex;
@@ -714,14 +721,14 @@
 
     .lightbox-stage img {
       width: 100%;
-      max-height: calc(82vh - 46px);
+      max-height: calc(84vh - 48px);
       object-fit: contain;
       display: block;
       background: #0a0a0a;
     }
 
     .lightbox-bar {
-      min-height: 46px;
+      min-height: 48px;
       background: var(--surface);
       color: var(--ink);
       border-top: 3px solid var(--ink);
@@ -1047,7 +1054,8 @@
         line-height: 1.5;
       }
 
-      .container {
+      .container,
+      .container-wide {
         padding: 24px 14px 48px;
       }
 
@@ -1648,7 +1656,7 @@
       </div>
     </section>
 
-    <!-- ==================== 7. FOTOGRAFIA (GRADE DE FOTOS INCORPORADAS) ==================== -->
+    <!-- ==================== 7. FOTOGRAFIA (QUADRO 3x5 COM AS 15 FOTOS INCORPORADAS) ==================== -->
     <section id="fotografia" class="tab-section">
       <div class="section-header">
         <span class="shape-square"></span>
@@ -1658,9 +1666,50 @@
       <div class="photo-mosaic-frame">
         <div class="photo-mosaic-grid" id="photoMosaicGrid">
           <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(0)" aria-label="Ampliar fotografia 1">
-            <img src="https://live.staticflickr.com/2847/33867245140_a774577d59_b.jpg" alt="Acervo Fotográfico — Aline Assis" loading="lazy" />
+            <img src="https://live.staticflickr.com/2847/33867245140_a774577d59_b.jpg" alt="Fotografia 1 — Acervo Aline Assis" loading="lazy" />
           </button>
-          <!-- Para adicionar outras fotos já escolhidas, duplique o bloco <button> acima e troque o src e o número no openPhotoLightbox(1), (2)... -->
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(1)" aria-label="Ampliar fotografia 2">
+            <img src="https://live.staticflickr.com/3851/32829123003_478c5e4e08_b.jpg" alt="Fotografia 2 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(2)" aria-label="Ampliar fotografia 3">
+            <img src="https://live.staticflickr.com/2937/33486433482_2dcda1a9f3_b.jpg" alt="Fotografia 3 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(3)" aria-label="Ampliar fotografia 4">
+            <img src="https://live.staticflickr.com/2834/32829115983_a68d913628_b.jpg" alt="Fotografia 4 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(4)" aria-label="Ampliar fotografia 5">
+            <img src="https://live.staticflickr.com/566/30942794774_5e8006d850_b.jpg" alt="Fotografia 5 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(5)" aria-label="Ampliar fotografia 6">
+            <img src="https://live.staticflickr.com/8726/28180200460_e49b156e52_b.jpg" alt="Fotografia 6 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(6)" aria-label="Ampliar fotografia 7">
+            <img src="https://live.staticflickr.com/7317/27845393261_44c6d68c62_b.jpg" alt="Fotografia 7 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(7)" aria-label="Ampliar fotografia 8">
+            <img src="https://live.staticflickr.com/7154/26180500483_4d9cb6633d_b.jpg" alt="Fotografia 8 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(8)" aria-label="Ampliar fotografia 9">
+            <img src="https://live.staticflickr.com/1523/25257731132_14820f3700_b.jpg" alt="Fotografia 9 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(9)" aria-label="Ampliar fotografia 10">
+            <img src="https://live.staticflickr.com/1470/26690684262_648333fd97_b.jpg" alt="Fotografia 10 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(10)" aria-label="Ampliar fotografia 11">
+            <img src="https://live.staticflickr.com/1621/25080397220_d94cf8f8e6_b.jpg" alt="Fotografia 11 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(11)" aria-label="Ampliar fotografia 12">
+            <img src="https://live.staticflickr.com/1552/24695292645_192779d8ed_b.jpg" alt="Fotografia 12 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(12)" aria-label="Ampliar fotografia 13">
+            <img src="https://live.staticflickr.com/1717/24577533132_aa994de77f_b.jpg" alt="Fotografia 13 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(13)" aria-label="Ampliar fotografia 14">
+            <img src="https://live.staticflickr.com/5701/23572294466_f79cd38be7_b.jpg" alt="Fotografia 14 — Acervo Aline Assis" loading="lazy" />
+          </button>
+          <button type="button" class="photo-grid-item" onclick="openPhotoLightbox(14)" aria-label="Ampliar fotografia 15">
+            <img src="https://live.staticflickr.com/5737/22970177644_979684e33e_b.jpg" alt="Fotografia 15 — Acervo Aline Assis" loading="lazy" />
+          </button>
         </div>
       </div>
     </section>
@@ -1793,12 +1842,12 @@
 
   </main>
 
-  <!-- MODAL LIGHTBOX PARA VISUALIZAR AS FOTOS DA GRADE -->
+  <!-- MODAL LIGHTBOX PARA VISUALIZAR AS 15 FOTOS DA GRADE -->
   <div class="photo-lightbox" id="photoLightbox" onclick="if(event.target === this) closePhotoLightbox()" role="dialog" aria-modal="true" aria-label="Visualização de Fotografia">
     <div class="lightbox-stage">
       <img id="lightboxImg" src="" alt="" />
       <div class="lightbox-bar">
-        <span id="lightboxCounter">1 / 1</span>
+        <span id="lightboxCounter">1 / 15</span>
         <div class="lightbox-nav-group">
           <button type="button" class="lightbox-btn" id="lbPrevBtn" onclick="stepPhotoLightbox(-1)">&#9664; ANTERIOR</button>
           <button type="button" class="lightbox-btn" id="lbNextBtn" onclick="stepPhotoLightbox(1)">PRÓXIMA &#9654;</button>
@@ -1959,6 +2008,13 @@
         masthead.classList.add('hidden-masthead');
       } else {
         masthead.classList.remove('hidden-masthead');
+      }
+
+      const mainContainer = document.getElementById('mainContainer');
+      if (resolvedId === 'fotografia') {
+        mainContainer.className = 'container-wide';
+      } else {
+        mainContainer.className = 'container';
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
